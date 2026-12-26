@@ -283,6 +283,12 @@ Receipts produced by this server are SHA-256 hash-chained tamper-evident receipt
 - Sibling repository, eval and guardrail alerts to human-review tickets: https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
 - Machine-readable summary for AI agents: [llms.txt](llms.txt)
 
+## Glama listing
+
+Glama indexes this server at [glama.ai/mcp/servers/mrdiamondhands/hi-vibes-compliance-mcp](https://glama.ai/mcp/servers/mrdiamondhands/hi-vibes-compliance-mcp). On that page you can browse the server's tools and check its quality score, and you can test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![mrdiamondhands/hi-vibes-compliance-mcp MCP server](https://glama.ai/mcp/servers/mrdiamondhands/hi-vibes-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mrdiamondhands/hi-vibes-compliance-mcp)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
