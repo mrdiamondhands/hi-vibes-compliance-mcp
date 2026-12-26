@@ -119,3 +119,5 @@ python -m pytest -q
 MIT. See [LICENSE](LICENSE).
 
 eyecite and reporters-db are BSD-2-Clause.
+
+<!-- mcp-name: com.hivibesllc/hi-vibes-compliance-mcp -->
