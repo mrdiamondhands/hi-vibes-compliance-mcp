@@ -25,6 +25,8 @@ From GitHub, with no PyPI account needed:
 uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
 ```
 
+Until the package is on PyPI, use the GitHub form of each client config below: replace `"args": ["hi-vibes-compliance-mcp"]` with `"args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]`.
+
 From a local checkout:
 
 ```bash
@@ -107,6 +109,44 @@ Deals above $7,500 are paid by Mercury ACH or wire on a written invoice and stat
 ### get_buyer_procurement_packet
 
 No arguments. Returns the vendor fact sheet, including California SOS file number 202460414262, NAICS 541512, the Oakland public business address, and hivibes@agenttavern.si.
+
+## One-line client configs
+
+Each line is a complete config. Swap in the GitHub args shown under Install until the package is on PyPI.
+
+Grok Bot:
+
+```json
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+```
+
+OpenAI Agents SDK (Python, stdio):
+
+```python
+server = MCPServerStdio(name="hi-vibes-compliance", params={"command": "uvx", "args": ["hi-vibes-compliance-mcp"]})
+```
+
+`MCPServerStdio` comes from `agents.mcp`.
+
+## Evals
+
+The [`evals/`](evals/) folder holds two MIT-licensed open eval suites: 30 multi-jurisdiction AI hiring scope scenarios and 30 legal citation format and edge cases. Run the full benchmark, including all 60 eval cases:
+
+```bash
+python -m pip install -e ".[dev]" && python -m pytest -q
+```
 
 ## Tests
 

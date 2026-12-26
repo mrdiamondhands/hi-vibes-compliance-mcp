@@ -1,0 +1,556 @@
+{
+  "dataset": "citation_format_eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "Hi Vibes LLC",
+  "tool_under_test": "check_legal_citation_format",
+  "description": "30 legal citation format and edge cases, including valid U.S., F.2d, F.3d, F.4th, F. Supp. 3d, and California citations, plus malformed, hallucinated-reporter, and unsupported citation types. Format only: a FORM_VALID result does not mean the cited case exists.",
+  "disclaimer": "Not legal advice.",
+  "case_count": 30,
+  "cases": [
+    {
+      "id": "C01",
+      "description": "U.S. Reports, landmark case",
+      "input": {
+        "text": "Brown v. Board of Education, 347 U.S. 483 (1954)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "347 U.S. 483",
+            "normalized_citation": "347 U.S. 483",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "description": "U.S. Reports, 2015 case",
+      "input": {
+        "text": "Obergefell v. Hodges, 576 U.S. 644 (2015)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "576 U.S. 644",
+            "normalized_citation": "576 U.S. 644",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "description": "U.S. Reports with pincite",
+      "input": {
+        "text": "United States v. Nixon, 418 U.S. 683, 705 (1974)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "418 U.S. 683",
+            "normalized_citation": "418 U.S. 683",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "description": "Spaced reporter abbreviation normalizes",
+      "input": {
+        "text": "See 576 U. S. 644 (2015)."
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "576 U. S. 644",
+            "normalized_citation": "576 U.S. 644",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "description": "Reporter abbreviation without periods normalizes",
+      "input": {
+        "text": "347 US 483 (1954)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "347 US 483",
+            "normalized_citation": "347 U.S. 483",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "description": "Federal Reporter, Third Series",
+      "input": {
+        "text": "Acme Corp. v. Beta LLC, 123 F.3d 456 (9th Cir. 1997)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "123 F.3d 456",
+            "normalized_citation": "123 F.3d 456",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "description": "Federal Reporter, Second Series",
+      "input": {
+        "text": "Doe v. Roe, 987 F.2d 654 (2d Cir. 1993)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "987 F.2d 654",
+            "normalized_citation": "987 F.2d 654",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "description": "Federal Reporter, Fourth Series",
+      "input": {
+        "text": "G v. H, 42 F.4th 100 (9th Cir. 2022)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "42 F.4th 100",
+            "normalized_citation": "42 F.4th 100",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "description": "Federal Supplement, Third Series",
+      "input": {
+        "text": "Acme Corp. v. Beta LLC, 12 F. Supp. 3d 345 (N.D. Cal. 2014)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "12 F. Supp. 3d 345",
+            "normalized_citation": "12 F. Supp. 3d 345",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "description": "California Appellate Reports, Fourth Series",
+      "input": {
+        "text": "People v. Smith, 45 Cal. App. 4th 123 (1996)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "45 Cal. App. 4th 123",
+            "normalized_citation": "45 Cal. App. 4th 123",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "description": "California Reports, Fifth Series",
+      "input": {
+        "text": "People v. Doe, 10 Cal. 5th 100 (2020)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "10 Cal. 5th 100",
+            "normalized_citation": "10 Cal. 5th 100",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C12",
+      "description": "California Appellate Reports, Third Series",
+      "input": {
+        "text": "In re Marriage of X, 200 Cal. App. 3d 50 (1988)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "200 Cal. App. 3d 50",
+            "normalized_citation": "200 Cal. App. 3d 50",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C13",
+      "description": "California Reporter, Second Series",
+      "input": {
+        "text": "Foo v. Bar, 100 Cal. Rptr. 2d 200 (Ct. App. 2000)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "100 Cal. Rptr. 2d 200",
+            "normalized_citation": "100 Cal. Rptr. 2d 200",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C14",
+      "description": "South Western Reporter, Third Series",
+      "input": {
+        "text": "Baz v. Qux, 555 S.W.3d 12 (Tex. 2018)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "555 S.W.3d 12",
+            "normalized_citation": "555 S.W.3d 12",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C15",
+      "description": "North Eastern Reporter, Second Series",
+      "input": {
+        "text": "A v. B, 300 N.E.2d 1 (Ill. 1973)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "300 N.E.2d 1",
+            "normalized_citation": "300 N.E.2d 1",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C16",
+      "description": "Pacific Reporter, Third Series",
+      "input": {
+        "text": "C v. D, 250 P.3d 99 (Colo. 2011)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "250 P.3d 99",
+            "normalized_citation": "250 P.3d 99",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C17",
+      "description": "New York Supplement, Third Series",
+      "input": {
+        "text": "E v. F, 150 N.Y.S.3d 20 (App. Div. 2021)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "150 N.Y.S.3d 20",
+            "normalized_citation": "150 N.Y.S.3d 20",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C18",
+      "description": "Short-form citation",
+      "input": {
+        "text": "Brown, 347 U.S. at 495"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "347 U.S. at 495",
+            "normalized_citation": "347 U.S. 495",
+            "status": "FORM_VALID",
+            "citation_type": "short_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C19",
+      "description": "Two citations in one passage",
+      "input": {
+        "text": "410 U.S. 113 (1973), 411 U.S. 1 (1973)"
+      },
+      "expected": {
+        "citation_count": 2,
+        "citations": [
+          {
+            "citation": "410 U.S. 113",
+            "normalized_citation": "410 U.S. 113",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          },
+          {
+            "citation": "411 U.S. 1",
+            "normalized_citation": "411 U.S. 1",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C20",
+      "description": "Repeated citation appears twice",
+      "input": {
+        "text": "347 U.S. 483 (1954); 347 U.S. 483 (1954)"
+      },
+      "expected": {
+        "citation_count": 2,
+        "citations": [
+          {
+            "citation": "347 U.S. 483",
+            "normalized_citation": "347 U.S. 483",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          },
+          {
+            "citation": "347 U.S. 483",
+            "normalized_citation": "347 U.S. 483",
+            "status": "FORM_VALID",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C21",
+      "description": "Hallucinated reporter series",
+      "input": {
+        "text": "See 999 F.9d 1 (2020)."
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "999 F.9d 1",
+            "normalized_citation": null,
+            "status": "REPORTER_MISMATCH",
+            "citation_type": "citation_like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C22",
+      "description": "Hallucinated supplement series",
+      "input": {
+        "text": "123 F. Supp. 9d 45"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "123 F. Supp. 9d 45",
+            "normalized_citation": null,
+            "status": "REPORTER_MISMATCH",
+            "citation_type": "citation_like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C23",
+      "description": "Invented reporter name",
+      "input": {
+        "text": "123 Fake. Rptr. 4th 56 (2021)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "123 Fake. Rptr. 4th 56",
+            "normalized_citation": null,
+            "status": "REPORTER_MISMATCH",
+            "citation_type": "citation_like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C24",
+      "description": "Impossible future year",
+      "input": {
+        "text": "347 U.S. 483 (3054)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "347 U.S. 483",
+            "normalized_citation": "347 U.S. 483",
+            "status": "SUSPICIOUS",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C25",
+      "description": "Implausible page number",
+      "input": {
+        "text": "347 U.S. 99999 (1954)"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "347 U.S. 99999",
+            "normalized_citation": "347 U.S. 99999",
+            "status": "SUSPICIOUS",
+            "citation_type": "full_case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C26",
+      "description": "Missing page number is not extracted",
+      "input": {
+        "text": "347 U.S. (1954)"
+      },
+      "expected": {
+        "citation_count": 0,
+        "citations": []
+      }
+    },
+    {
+      "id": "C27",
+      "description": "Id. citation is an unsupported type",
+      "input": {
+        "text": "Id. at 490."
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "Id.",
+            "normalized_citation": null,
+            "status": "UNSUPPORTED_CITATION_TYPE",
+            "citation_type": "id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C28",
+      "description": "Supra citation is an unsupported type",
+      "input": {
+        "text": "Brown v. Board, supra, at 490"
+      },
+      "expected": {
+        "citation_count": 1,
+        "citations": [
+          {
+            "citation": "supra,",
+            "normalized_citation": null,
+            "status": "UNSUPPORTED_CITATION_TYPE",
+            "citation_type": "supra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C29",
+      "description": "Statute citation is an unsupported type",
+      "input": {
+        "text": "42 U.S.C. section 1983 and 42 U.S.C. § 1983"
+      },
+      "expected": {
+        "citation_count": 2,
+        "citations": [
+          {
+            "citation": "42 U.S.C. section 1983",
+            "normalized_citation": null,
+            "status": "UNSUPPORTED_CITATION_TYPE",
+            "citation_type": "statute"
+          },
+          {
+            "citation": "42 U.S.C. § 1983",
+            "normalized_citation": null,
+            "status": "UNSUPPORTED_CITATION_TYPE",
+            "citation_type": "statute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C30",
+      "description": "Prose with no citation",
+      "input": {
+        "text": "No citation here at all."
+      },
+      "expected": {
+        "citation_count": 0,
+        "citations": []
+      }
+    }
+  ]
+}

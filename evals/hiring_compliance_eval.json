@@ -1,0 +1,811 @@
+{
+  "dataset": "hiring_compliance_eval",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "Hi Vibes LLC",
+  "tool_under_test": "check_ai_hiring_jurisdiction_scope",
+  "as_of": "2026-12-25",
+  "description": "30 multi-jurisdiction AI hiring scope scenarios with expected outputs from check_ai_hiring_jurisdiction_scope. Expected values are regression expectations for the deterministic tool, not legal conclusions.",
+  "disclaimer": "Not legal advice.",
+  "case_count": 30,
+  "cases": [
+    {
+      "id": "H01",
+      "scenario": "NYC staffing firm ranks applicants with an AI resume screener.",
+      "input": {
+        "states": [
+          "NYC"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144"
+        ]
+      }
+    },
+    {
+      "id": "H02",
+      "scenario": "New York City employer uses AI scoring of recorded video interviews.",
+      "input": {
+        "states": [
+          "New York City"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144"
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "scenario": "New York City employer hires without any AI screening or video tool.",
+      "input": {
+        "states": [
+          "NYC"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H04",
+      "scenario": "Employer lists New York State only and uses AI resume screening.",
+      "input": {
+        "states": [
+          "New York"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "new_york_state"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144"
+        ]
+      }
+    },
+    {
+      "id": "H05",
+      "scenario": "Illinois employer uses AI to analyze recorded video interviews.",
+      "input": {
+        "states": [
+          "IL"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "illinois"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "illinois-aipa",
+          "illinois-hb3773"
+        ],
+        "in_scope_law_ids": [
+          "illinois-aipa",
+          "illinois-hb3773"
+        ]
+      }
+    },
+    {
+      "id": "H06",
+      "scenario": "Illinois employer uses AI resume screening but no video interviews.",
+      "input": {
+        "states": [
+          "Illinois"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "illinois"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "illinois-aipa",
+          "illinois-hb3773"
+        ],
+        "in_scope_law_ids": [
+          "illinois-hb3773"
+        ]
+      }
+    },
+    {
+      "id": "H07",
+      "scenario": "Illinois employer uses no AI in hiring.",
+      "input": {
+        "states": [
+          "IL"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": 80
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "illinois"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "illinois-aipa",
+          "illinois-hb3773"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H08",
+      "scenario": "Small California employer with 10 staff uses an AI applicant screener.",
+      "input": {
+        "states": [
+          "CA"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": 10
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "california"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ],
+        "in_scope_law_ids": [
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ]
+      }
+    },
+    {
+      "id": "H09",
+      "scenario": "California employer uses AI scoring of video interviews.",
+      "input": {
+        "states": [
+          "California"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "california"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ],
+        "in_scope_law_ids": [
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ]
+      }
+    },
+    {
+      "id": "H10",
+      "scenario": "California company with 5,000 employees uses no AI in hiring.",
+      "input": {
+        "states": [
+          "CA"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": 5000
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "california"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H11",
+      "scenario": "Colorado employer uses an AI tool to rank applicants.",
+      "input": {
+        "states": [
+          "CO"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "colorado"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "colorado-sb26-189"
+        ],
+        "in_scope_law_ids": [
+          "colorado-sb26-189"
+        ]
+      }
+    },
+    {
+      "id": "H12",
+      "scenario": "Colorado employer uses no AI in hiring.",
+      "input": {
+        "states": [
+          "Colorado"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "colorado"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "colorado-sb26-189"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H13",
+      "scenario": "Texas employer uses AI screening and AI video interviews.",
+      "input": {
+        "states": [
+          "TX"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "texas"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "texas-traiga"
+        ],
+        "in_scope_law_ids": [
+          "texas-traiga"
+        ]
+      }
+    },
+    {
+      "id": "H14",
+      "scenario": "Texas employer uses no AI in hiring.",
+      "input": {
+        "states": [
+          "Texas"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "texas"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "texas-traiga"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H15",
+      "scenario": "EU employer uses an AI tool to filter applications.",
+      "input": {
+        "states": [
+          "EU"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H16",
+      "scenario": "German employer uses AI analysis of video interviews.",
+      "input": {
+        "states": [
+          "Germany"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H17",
+      "scenario": "Company hires in France and Spain with AI screening and video interviews.",
+      "input": {
+        "states": [
+          "France",
+          "Spain"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "eu",
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H18",
+      "scenario": "Multi-state employer hires in NYC, Illinois, and California with AI screening and video interviews.",
+      "input": {
+        "states": [
+          "NYC",
+          "IL",
+          "CA"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc",
+          "illinois",
+          "california"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144",
+          "illinois-aipa",
+          "illinois-hb3773",
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144",
+          "illinois-aipa",
+          "illinois-hb3773",
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ]
+      }
+    },
+    {
+      "id": "H19",
+      "scenario": "Employer with 250 staff hires in California, Colorado, and Texas using AI screening.",
+      "input": {
+        "states": [
+          "CA",
+          "CO",
+          "TX"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": 250
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "california",
+          "colorado",
+          "texas"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "california-cppa-admt",
+          "california-crd-employment-ads",
+          "colorado-sb26-189",
+          "texas-traiga"
+        ],
+        "in_scope_law_ids": [
+          "california-cppa-admt",
+          "california-crd-employment-ads",
+          "colorado-sb26-189",
+          "texas-traiga"
+        ]
+      }
+    },
+    {
+      "id": "H20",
+      "scenario": "Employer hires in New York City and the EU using AI video interviews.",
+      "input": {
+        "states": [
+          "NYC",
+          "EU"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc",
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144",
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144",
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H21",
+      "scenario": "Employer hires in Illinois and Texas using AI video interviews.",
+      "input": {
+        "states": [
+          "IL",
+          "TX"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "illinois",
+          "texas"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "illinois-aipa",
+          "illinois-hb3773",
+          "texas-traiga"
+        ],
+        "in_scope_law_ids": [
+          "illinois-aipa",
+          "illinois-hb3773",
+          "texas-traiga"
+        ]
+      }
+    },
+    {
+      "id": "H22",
+      "scenario": "Oregon-only employer uses AI screening and video interviews.",
+      "input": {
+        "states": [
+          "Oregon"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [],
+        "unrecognized_jurisdictions": [
+          "Oregon"
+        ],
+        "law_ids_returned": [],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H23",
+      "scenario": "Employer hires in Washington and New York City using AI screening.",
+      "input": {
+        "states": [
+          "Washington",
+          "NYC"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc"
+        ],
+        "unrecognized_jurisdictions": [
+          "Washington"
+        ],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144"
+        ]
+      }
+    },
+    {
+      "id": "H24",
+      "scenario": "National and EU employer uses AI screening and video interviews across all covered places.",
+      "input": {
+        "states": [
+          "nyc",
+          "illinois",
+          "california",
+          "colorado",
+          "texas",
+          "european union"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": true,
+        "employee_count": 1000
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc",
+          "illinois",
+          "california",
+          "colorado",
+          "texas",
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144",
+          "illinois-aipa",
+          "illinois-hb3773",
+          "california-cppa-admt",
+          "california-crd-employment-ads",
+          "colorado-sb26-189",
+          "texas-traiga",
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144",
+          "illinois-aipa",
+          "illinois-hb3773",
+          "california-cppa-admt",
+          "california-crd-employment-ads",
+          "colorado-sb26-189",
+          "texas-traiga",
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H25",
+      "scenario": "Employer lists both New York City and New York State and uses AI screening.",
+      "input": {
+        "states": [
+          "New York City",
+          "New York State"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc",
+          "new_york_state"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144"
+        ],
+        "in_scope_law_ids": [
+          "nyc-ll144"
+        ]
+      }
+    },
+    {
+      "id": "H26",
+      "scenario": "Colorado and Illinois employer uses AI video interviews only.",
+      "input": {
+        "states": [
+          "CO",
+          "IL"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "colorado",
+          "illinois"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "colorado-sb26-189",
+          "illinois-aipa",
+          "illinois-hb3773"
+        ],
+        "in_scope_law_ids": [
+          "colorado-sb26-189",
+          "illinois-aipa",
+          "illinois-hb3773"
+        ]
+      }
+    },
+    {
+      "id": "H27",
+      "scenario": "Texas and California employer uses AI video interviews only.",
+      "input": {
+        "states": [
+          "Texas",
+          "California"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": true,
+        "employee_count": 40
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "texas",
+          "california"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "texas-traiga",
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ],
+        "in_scope_law_ids": [
+          "texas-traiga",
+          "california-cppa-admt",
+          "california-crd-employment-ads"
+        ]
+      }
+    },
+    {
+      "id": "H28",
+      "scenario": "Netherlands employer uses AI screening.",
+      "input": {
+        "states": [
+          "Netherlands"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "eu"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "eu-ai-act-annex-iii-employment"
+        ],
+        "in_scope_law_ids": [
+          "eu-ai-act-annex-iii-employment"
+        ]
+      }
+    },
+    {
+      "id": "H29",
+      "scenario": "Multi-state employer in NYC, Colorado, and Texas uses no AI.",
+      "input": {
+        "states": [
+          "NYC",
+          "CO",
+          "TX"
+        ],
+        "uses_ai_screening": false,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "nyc",
+          "colorado",
+          "texas"
+        ],
+        "unrecognized_jurisdictions": [],
+        "law_ids_returned": [
+          "nyc-ll144",
+          "colorado-sb26-189",
+          "texas-traiga"
+        ],
+        "in_scope_law_ids": []
+      }
+    },
+    {
+      "id": "H30",
+      "scenario": "Employer lists an unrecognized place alongside Illinois and uses AI screening.",
+      "input": {
+        "states": [
+          "Atlantis",
+          "Illinois"
+        ],
+        "uses_ai_screening": true,
+        "uses_video_interview": false,
+        "employee_count": null
+      },
+      "expected": {
+        "recognized_jurisdictions": [
+          "illinois"
+        ],
+        "unrecognized_jurisdictions": [
+          "Atlantis"
+        ],
+        "law_ids_returned": [
+          "illinois-aipa",
+          "illinois-hb3773"
+        ],
+        "in_scope_law_ids": [
+          "illinois-hb3773"
+        ]
+      }
+    }
+  ]
+}
