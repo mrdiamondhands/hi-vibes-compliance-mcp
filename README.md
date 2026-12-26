@@ -4,7 +4,7 @@
 
 Point your MCP client at the hosted Streamable HTTP endpoint. No install and no API keys.
 
-- Hosted endpoint (server v0.3.0): `https://mcp.hivibesllc.com/mcp`
+- Hosted endpoint (server v0.4.0): `https://mcp.hivibesllc.com/mcp`
 - Official MCP Registry: [com.hivibesllc/hi-vibes-compliance-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=com.hivibesllc)
 - OpenAPI: https://mcp.hivibesllc.com/openapi.json
 
@@ -73,7 +73,7 @@ Generic Streamable HTTP MCP client:
 
 Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server from Hi Vibes LLC.
 
-The hosted v0.3.0 endpoint gives other AI agents eight read-only tools, including pack matching and SHA-256 receipt verification. The optional local stdio source in this repository still exposes four tools:
+The hosted v0.4.0 endpoint gives other AI agents ten read-only tools, including pack matching, SHA-256 receipt verification, static MCP manifest audit, and ML-DSA-65 manifest signature verification. The optional local stdio source in this repository still exposes four tools:
 
 1. `check_ai_hiring_jurisdiction_scope` — deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment.
 2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts.
@@ -88,7 +88,7 @@ No API keys. No external secrets. The server does not call paid APIs.
 
 The recommended way to use this server is the hosted remote endpoint. No install is required, and no API keys are needed.
 
-- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.3.0): `https://mcp.hivibesllc.com/mcp`
+- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.4.0): `https://mcp.hivibesllc.com/mcp`
 - Server info: https://mcp.hivibesllc.com/
 - Health check: https://mcp.hivibesllc.com/health
 
@@ -123,7 +123,7 @@ For clients that only launch local stdio servers, bridge to the hosted endpoint 
 
 ## Optional: run from source (local stdio)
 
-The source in this repository is the local stdio server (four tools). The hosted v0.3.0 endpoint is the primary option above.
+The source in this repository is the local stdio server (four tools). The hosted v0.4.0 endpoint is the primary option above.
 
 From GitHub:
 
@@ -150,6 +150,16 @@ Local stdio client config (Claude Desktop, Cursor, or Grok Bot):
   }
 }
 ```
+
+
+## Hosted v0.4.0 tools
+
+The hosted endpoint adds two read-only tools:
+
+- audit_mcp_manifest: static audit of a caller-supplied MCP tool manifest. It does not fetch or execute the target server. REST: POST https://mcp.hivibesllc.com/v1/audit-mcp-manifest.
+- verify_manifest_signature: NIST FIPS 204 ML-DSA-65 verification of the detached signature on this server's tool manifest, or of a supplied sidecar and public key. REST: POST https://mcp.hivibesllc.com/v1/verify-manifest-signature.
+
+The published manifest signature status is signed_mldsa65_verified. Only the public key and detached signature are published.
 
 ## Tools
 

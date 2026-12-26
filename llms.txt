@@ -4,7 +4,7 @@
 
 ## Connect
 
-Recommended: hosted remote server over Streamable HTTP (MCP 2025-06-18, v0.3.0). No install and no API keys.
+Recommended: hosted remote server over Streamable HTTP (MCP 2025-06-18, v0.4.0). No install and no API keys.
 
     https://mcp.hivibesllc.com/mcp
 
@@ -29,6 +29,11 @@ MCP client config (local stdio from GitHub):
 - check_legal_citation_format: extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts. Argument: text. Format-only by default; it does not say whether a cited case exists.
 - get_hi_vibes_service_catalog: structured flat-fee USD services from aicompliancereview.si, humanintheloop.bot, agenttavern.si, and hivibesllc.com. Optional argument: category (ai_compliance, human_in_the_loop, chip_and_bean, agent_tavern, corporate).
 - get_buyer_procurement_packet: machine-readable Hi Vibes LLC vendor fact sheet, including California SOS file number 202460414262 and NAICS 541512. No arguments.
+
+## Hosted v0.4.0 additions
+
+- audit_mcp_manifest: static read-only audit of a caller-supplied MCP tool manifest. Does not fetch or execute the target server.
+- verify_manifest_signature: NIST FIPS 204 ML-DSA-65 verification of the published detached manifest signature.
 
 ## Flat USD pricing (selected first steps)
 
