@@ -5,7 +5,7 @@ Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server
 It gives other AI agents four local tools:
 
 1. `check_ai_hiring_jurisdiction_scope` — deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment.
-2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns a SHA-256 tamper-evident receipt hash.
+2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts.
 3. `get_hi_vibes_service_catalog` — structured flat-fee USD services from [aicompliancereview.si](https://aicompliancereview.si), [humanintheloop.bot](https://humanintheloop.bot), [agenttavern.si](https://agenttavern.si), and [hivibesllc.com](https://hivibesllc.com).
 4. `get_buyer_procurement_packet` — machine-readable Hi Vibes LLC vendor fact sheet.
 
@@ -15,17 +15,13 @@ No API keys. No external secrets. The server does not call paid APIs.
 
 ## Install
 
-```bash
-uvx hi-vibes-compliance-mcp
-```
-
-From GitHub, with no PyPI account needed:
+Install straight from GitHub:
 
 ```bash
 uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
 ```
 
-Until the package is on PyPI, use the GitHub form of each client config below: replace `"args": ["hi-vibes-compliance-mcp"]` with `"args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]`.
+The client configs below already use this GitHub form.
 
 From a local checkout:
 
@@ -43,7 +39,7 @@ Claude Desktop (`claude_desktop_config.json`):
   "mcpServers": {
     "hi-vibes-compliance": {
       "command": "uvx",
-      "args": ["hi-vibes-compliance-mcp"]
+      "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]
     }
   }
 }
@@ -56,7 +52,7 @@ Cursor (`.cursor/mcp.json`):
   "mcpServers": {
     "hi-vibes-compliance": {
       "command": "uvx",
-      "args": ["hi-vibes-compliance-mcp"]
+      "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]
     }
   }
 }
@@ -69,7 +65,7 @@ Grok Bot MCP config:
   "mcpServers": {
     "hi-vibes-compliance": {
       "command": "uvx",
-      "args": ["hi-vibes-compliance-mcp"]
+      "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]
     }
   }
 }
@@ -97,14 +93,12 @@ Citation review services: https://humanintheloop.bot
 
 Optional argument: `category`. One of `ai_compliance`, `human_in_the_loop`, `chip_and_bean`, `agent_tavern`, `corporate`.
 
-Payment options returned with the catalog:
+How Hi Vibes LLC gets paid:
 
-- Card through Stripe, at list price
-- USDC through Stripe, at list price
-- Mercury ACH or wire on a written invoice, 3% off eligible one-time packs from $495 to $7,500
-- X Money (@AgentTavernSI), at list price, on request
-
-Deals above $7,500 are paid by Mercury ACH or wire on a written invoice and statement of work.
+- Contracting entity and payee: Hi Vibes LLC (California LLC #202460414262).
+- Card-only checkout through Stripe, at list price, for tiers from $495 to $7,500 where a card checkout is offered.
+- Mercury ACH or wire on a written invoice: 3% off eligible one-time packs from $495 to $7,500. The discount does not apply to monthly retainers or to items under $495.
+- Monthly retainers, and deals above $7,500, are paid by Mercury ACH or wire on a written invoice and statement of work.
 
 ### get_buyer_procurement_packet
 
@@ -112,30 +106,30 @@ No arguments. Returns the vendor fact sheet, including California SOS file numbe
 
 ## One-line client configs
 
-Each line is a complete config. Swap in the GitHub args shown under Install until the package is on PyPI.
+Each line is a complete config that installs the server from GitHub.
 
 Grok Bot:
 
 ```json
-{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
 ```
 
 Cursor (`.cursor/mcp.json`):
 
 ```json
-{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
 ```
 
 Claude Desktop (`claude_desktop_config.json`):
 
 ```json
-{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["hi-vibes-compliance-mcp"]}}}
+{"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
 ```
 
 OpenAI Agents SDK (Python, stdio):
 
 ```python
-server = MCPServerStdio(name="hi-vibes-compliance", params={"command": "uvx", "args": ["hi-vibes-compliance-mcp"]})
+server = MCPServerStdio(name="hi-vibes-compliance", params={"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]})
 ```
 
 `MCPServerStdio` comes from `agents.mcp`.
@@ -174,6 +168,18 @@ Not legal advice.
 ```bash
 python -m pytest -q
 ```
+
+## Receipts
+
+Receipts produced by this server are SHA-256 hash-chained tamper-evident receipts. They are not a SEC Rule 17a-4 compliant recordkeeping archive.
+
+## Related
+
+- Trust Center: https://hivibesllc.com/trust
+- Human review services: https://humanintheloop.bot
+- AI compliance reviews: https://aicompliancereview.si
+- Sibling repository, eval and guardrail alerts to human-review tickets: https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+- Machine-readable summary for AI agents: [llms.txt](llms.txt)
 
 ## License
 

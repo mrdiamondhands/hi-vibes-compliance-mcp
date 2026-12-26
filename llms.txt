@@ -1,0 +1,49 @@
+# hi-vibes-compliance-mcp
+
+> Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). It gives AI agents four local tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, and a buyer procurement packet. No API keys. No external secrets. The server does not call paid APIs.
+
+## Install
+
+This package is not on PyPI. Install it from GitHub:
+
+    uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
+
+MCP client config (stdio):
+
+    {"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
+
+## Tools
+
+- check_ai_hiring_jurisdiction_scope: deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment. Arguments: states (list of strings), uses_ai_screening (boolean), uses_video_interview (boolean), optional employee_count (integer or null).
+- check_legal_citation_format: extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts. Argument: text. Format-only by default; it does not say whether a cited case exists.
+- get_hi_vibes_service_catalog: structured flat-fee USD services from aicompliancereview.si, humanintheloop.bot, agenttavern.si, and hivibesllc.com. Optional argument: category (ai_compliance, human_in_the_loop, chip_and_bean, agent_tavern, corporate).
+- get_buyer_procurement_packet: machine-readable Hi Vibes LLC vendor fact sheet, including California SOS file number 202460414262 and NAICS 541512. No arguments.
+
+## Flat USD pricing (selected first steps)
+
+- $695 AI Compliance Gap Diagnostic ($674.15 by Mercury ACH or wire on a written invoice). 100% credited toward a full compliance pack bought within 30 days.
+- Other flat-fee services, including $495, $2,000, and $3,000 packs and monthly retainers, are listed with their prices in the catalog returned by get_hi_vibes_service_catalog.
+- Mercury ACH or wire on a written invoice: 3% off eligible one-time packs from $495 to $7,500. The discount does not apply to monthly retainers or to items under $495.
+- Card-only checkout through Stripe, at list price, where a card checkout is offered.
+- Monthly retainers, and deals above $7,500, are paid by Mercury ACH or wire on a written invoice and statement of work.
+- Contracting entity and payee: Hi Vibes LLC. Scope, price, and turnaround are confirmed in writing before work starts.
+
+## Scope and disclaimers
+
+- Not legal advice. Hi Vibes LLC is not a law firm or an attorney. These tools are planning and documentation aids, not a legal opinion, a certification, or a substitute for counsel.
+- Receipts produced by this server are SHA-256 hash-chained tamper-evident receipts. They are not a SEC Rule 17a-4 compliant recordkeeping archive.
+- A documented human-review record, not legal advice or a certification.
+
+## Links
+
+- Repository: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
+- README: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/blob/main/README.md
+- Trust Center: https://hivibesllc.com/trust
+- AI compliance reviews: https://aicompliancereview.si
+- Human review services: https://humanintheloop.bot
+- Company hub: https://hivibesllc.com
+- Sibling repository: https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+
+## License
+
+MIT. Copyright (c) 2026 Hi Vibes LLC.

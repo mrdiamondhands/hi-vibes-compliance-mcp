@@ -20,7 +20,7 @@
       "downloadLocation": "https://github.com/mrdiamondhands/hi-vibes-compliance-mcp",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "c0e128369e879f15334fec782f058146f19f468e"
+        "packageVerificationCodeValue": "95a4ce8f8021d7c863d245225379f219e6d89a59"
       },
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
@@ -228,11 +228,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "6f1a05ea8a92d8b3d82a45c1306e66cf686cf756"
+          "checksumValue": "e1956b335a1418928b50ff42b26bd48716d78e24"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "6d7071f5515f015e3293564b97e06de2f79f15e74b966c293cecc3ae6aec930e"
+          "checksumValue": "3618867a596bace90d5aa64dfefdf41c12c4471701c66de430f192e54021df5b"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -509,6 +509,22 @@
       ],
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./llms.txt",
+      "SPDXID": "SPDXRef-File-llms.txt",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "de625974c13ebea4d3bf887eebfce8b66d882811"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2a4e40fc10b687b8a244c1febdfbb3d5ed02b8c0af35dbcb21178576ad110594"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
     }
   ],
   "relationships": [
@@ -666,6 +682,11 @@
       "spdxElementId": "SPDXRef-Package-courts-db",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-llms.txt"
     }
   ]
 }
