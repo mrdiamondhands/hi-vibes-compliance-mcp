@@ -1,5 +1,9 @@
-# Smithery listing metadata for a local stdio server.
-# Smithery's hosted proxy is not required. The server runs locally over stdio.
+# Smithery listing metadata.
+# Primary connection is the hosted remote server over Streamable HTTP:
+#   https://mcp.hivibesllc.com/mcp  (MCP 2025-06-18, v0.2.0)
+#   Server info: https://mcp.hivibesllc.com/   Health: https://mcp.hivibesllc.com/health
+# The optional local stdio command below installs from GitHub source.
+# This package is not published on PyPI, so do not use "uvx hi-vibes-compliance-mcp".
 
 startCommand:
   type: stdio
@@ -8,4 +12,4 @@ startCommand:
     required: []
     properties: {}
   commandFunction: |-
-    (config) => ({ command: 'uvx', args: ['hi-vibes-compliance-mcp'] })
+    (config) => ({ command: 'uvx', args: ['--from', 'git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git', 'hi-vibes-compliance-mcp'] })

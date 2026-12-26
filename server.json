@@ -3,18 +3,12 @@
   "name": "com.hivibesllc/hi-vibes-compliance-mcp",
   "title": "Hi Vibes Compliance MCP",
   "description": "Read-only AI-hiring scope checks, U.S. citation format checks, and the Hi Vibes LLC catalog.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://aicompliancereview.si",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "pypi",
-      "registryBaseUrl": "https://pypi.org",
-      "identifier": "hi-vibes-compliance-mcp",
-      "version": "0.1.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
+      "type": "streamable-http",
+      "url": "https://mcp.hivibesllc.com/mcp"
     }
   ],
   "repository": {

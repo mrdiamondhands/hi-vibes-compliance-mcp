@@ -294,7 +294,8 @@ def test_stdio_roundtrip():
 def test_server_json_manifest():
     manifest = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert manifest["name"] == "com.hivibesllc/hi-vibes-compliance-mcp"
-    assert manifest["version"] == "0.1.0"
-    assert manifest["packages"][0]["registryType"] == "pypi"
-    assert manifest["packages"][0]["transport"]["type"] == "stdio"
+    assert manifest["version"] == "0.2.0"
+    assert "packages" not in manifest
+    assert manifest["remotes"][0]["type"] == "streamable-http"
+    assert manifest["remotes"][0]["url"] == "https://mcp.hivibesllc.com/mcp"
     assert len(manifest["description"]) <= 100

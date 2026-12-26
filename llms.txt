@@ -2,13 +2,24 @@
 
 > Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). It gives AI agents four local tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, and a buyer procurement packet. No API keys. No external secrets. The server does not call paid APIs.
 
-## Install
+## Connect
 
-This package is not on PyPI. Install it from GitHub:
+Recommended: hosted remote server over Streamable HTTP (MCP 2025-06-18, v0.2.0). No install and no API keys.
+
+    https://mcp.hivibesllc.com/mcp
+
+Server info: https://mcp.hivibesllc.com/
+Health: https://mcp.hivibesllc.com/health
+
+MCP client config (remote URL):
+
+    {"mcpServers": {"hi-vibes-compliance": {"url": "https://mcp.hivibesllc.com/mcp"}}}
+
+Optional local stdio from source. This package is not on PyPI; install it from GitHub:
 
     uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
 
-MCP client config (stdio):
+MCP client config (local stdio from GitHub):
 
     {"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
 
@@ -36,6 +47,7 @@ MCP client config (stdio):
 
 ## Links
 
+- Hosted MCP endpoint: https://mcp.hivibesllc.com/mcp
 - Repository: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
 - README: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/blob/main/README.md
 - Trust Center: https://hivibesllc.com/trust

@@ -13,15 +13,52 @@ Not legal advice. These tools are planning and documentation aids. They are not 
 
 No API keys. No external secrets. The server does not call paid APIs.
 
-## Install
+## Connect
 
-Install straight from GitHub:
+The recommended way to use this server is the hosted remote endpoint. No install is required, and no API keys are needed.
+
+- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.2.0): `https://mcp.hivibesllc.com/mcp`
+- Server info: https://mcp.hivibesllc.com/
+- Health check: https://mcp.hivibesllc.com/health
+
+This package is not published on PyPI. Do not run `uvx hi-vibes-compliance-mcp` or `pip install hi-vibes-compliance-mcp`; those commands look for a PyPI package that does not exist. Use the hosted endpoint, or install from source as shown below.
+
+## Client configuration (hosted remote)
+
+Clients that support remote Streamable HTTP servers can use the URL directly:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "url": "https://mcp.hivibesllc.com/mcp"
+    }
+  }
+}
+```
+
+For clients that only launch local stdio servers, bridge to the hosted endpoint with `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.hivibesllc.com/mcp"]
+    }
+  }
+}
+```
+
+## Optional: run from source (local stdio)
+
+The source in this repository is the local stdio server (v0.1.0, four tools). The hosted v0.2.0 endpoint is the primary option above.
+
+From GitHub:
 
 ```bash
 uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
 ```
-
-The client configs below already use this GitHub form.
 
 From a local checkout:
 
@@ -30,35 +67,7 @@ pip install .
 hi-vibes-compliance-mcp
 ```
 
-## Client configuration
-
-Claude Desktop (`claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "hi-vibes-compliance": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]
-    }
-  }
-}
-```
-
-Cursor (`.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "hi-vibes-compliance": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]
-    }
-  }
-}
-```
-
-Grok Bot MCP config:
+Local stdio client config (Claude Desktop, Cursor, or Grok Bot):
 
 ```json
 {
@@ -106,7 +115,19 @@ No arguments. Returns the vendor fact sheet, including California SOS file numbe
 
 ## One-line client configs
 
-Each line is a complete config that installs the server from GitHub.
+Hosted remote (recommended), for clients that accept a remote URL:
+
+```json
+{"mcpServers": {"hi-vibes-compliance": {"url": "https://mcp.hivibesllc.com/mcp"}}}
+```
+
+Hosted remote through the `mcp-remote` stdio bridge:
+
+```json
+{"mcpServers": {"hi-vibes-compliance": {"command": "npx", "args": ["-y", "mcp-remote", "https://mcp.hivibesllc.com/mcp"]}}}
+```
+
+Optional local stdio from GitHub source:
 
 Grok Bot:
 
