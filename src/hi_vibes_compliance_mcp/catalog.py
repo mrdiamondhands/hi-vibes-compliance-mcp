@@ -1,27 +1,62 @@
-"""Structured flat-fee service catalog for Hi Vibes LLC storefronts."""
+"""Structured flat-fee service catalog for Hi Vibes LLC storefronts.
+
+Matches the hosted v0.3.0 catalog at https://mcp.hivibesllc.com/mcp.
+Locked flat USD ladder only.
+"""
 
 from __future__ import annotations
 
 from typing import Any
 
-PAYMENT_OPTIONS = {
-    "stripe_card": "Card through Stripe checkout, at list price.",
-    "stripe_usdc": "USDC through Stripe, at list price.",
-    "mercury_wire_ach": (
-        "Mercury ACH or wire on a written invoice: 3% off eligible one-time packs from $495 to $7,500. "
-        "The discount does not apply to monthly retainers or to packs under $495. "
-        "Deals above $7,500 are paid by Mercury ACH or wire on a written invoice and statement of work."
-    ),
-    "x_money": "X Money (@AgentTavernSI), at list price, on request.",
+DISCLAIMER = "Not legal advice. Prices are flat fees in USD as listed on the public storefronts. Scope, price, and turnaround are confirmed in writing before work starts."
+
+SITES = {
+    "aicompliancereview.si": "https://aicompliancereview.si",
+    "humanintheloop.bot": "https://humanintheloop.bot",
+    "agenttavern.si": "https://agenttavern.si",
+    "hivibesllc.com": "https://hivibesllc.com",
 }
 
-CATEGORIES = (
-    "ai_compliance",
-    "human_in_the_loop",
-    "chip_and_bean",
-    "agent_tavern",
-    "corporate",
-)
+PAYMENT_OPTIONS = {
+    "stripe_card": "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.",
+    "mercury_wire_ach": "$3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order. 3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.",
+    "currency": "USD",
+}
+
+PRICING_LADDER = {
+    "currency": "USD",
+    "card_checkout_entry_tiers_usd": [
+        495,
+        695,
+        1495,
+    ],
+    "card_checkout": "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.",
+    "written_invoice_only": "$3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order.",
+    "mercury_discount": "3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.",
+    "billing_entity": "Hi Vibes LLC",
+}
+
+BILLING_ENTITY = {
+    "legal_name": "Hi Vibes LLC",
+    "california_llc_number": "202460414262",
+    "public_business_address": "1999 Harrison St, Suite 1800, PMB 9007, Oakland, CA 94612",
+    "email": "hivibes@agenttavern.si",
+}
+
+NOTICES = {
+    "receipt": "SHA-256 hash-chained tamper-evident receipt — not a SEC Rule 17a-4 compliant recordkeeping archive",
+    "disclaimer": "Not legal advice",
+    "billing_entity": {
+        "legal_name": "Hi Vibes LLC",
+        "california_llc_number": "202460414262",
+        "public_business_address": "1999 Harrison St, Suite 1800, PMB 9007, Oakland, CA 94612",
+        "email": "hivibes@agenttavern.si",
+    },
+}
+
+RECEIPT_NOTICE = "SHA-256 hash-chained tamper-evident receipt — not a SEC Rule 17a-4 compliant recordkeeping archive"
+
+CATEGORIES = ("ai_compliance", "human_in_the_loop", "chip_and_bean", "agent_tavern", "corporate",)
 
 SERVICES: list[dict[str, Any]] = [
     {
@@ -38,19 +73,8 @@ SERVICES: list[dict[str, Any]] = [
         "checkout_url": "https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I",
         "notes": "Recommended first step. 100% credited toward a full compliance pack bought within 30 days. The credit stays the full $695 even if the diagnostic was paid at the $674.15 invoice price.",
         "recommended_first_step": True,
-    },
-    {
-        "id": "texas-traiga-illinois-employer-ai-single-list",
-        "category": "ai_compliance",
-        "site": "aicompliancereview.si",
-        "name": "Texas TRAIGA and Illinois Employer AI Records, single-workflow pack, list rate",
-        "price_usd": 2000,
-        "price_label": "$2,000",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": 1940.00,
-        "turnaround": "5-7 business days after intake and payment clear",
-        "page": "https://aicompliancereview.si/verticals/texas-traiga-illinois-employer-ai",
-        "checkout_url": "https://buy.stripe.com/dRmcN46RT2QDg885LJ3kt0O",
+        "payment_route": "card_only_stripe",
+        "payment_note": "Card-only Stripe checkout at list price. 3% off by Mercury ACH or wire on a written invoice.",
     },
     {
         "id": "hr-tech-staffing-ai-single-list",
@@ -60,10 +84,12 @@ SERVICES: list[dict[str, Any]] = [
         "price_usd": 3000,
         "price_label": "$3,000",
         "billing": "one-time",
-        "mercury_invoice_price_usd": 2910.00,
+        "mercury_invoice_price_usd": 2910,
         "turnaround": "About 5 business days after intake and payment clear for a single-workflow pack",
         "page": "https://aicompliancereview.si/verticals/hr-tech-staffing-ai",
-        "checkout_url": "https://buy.stripe.com/5kQ8wOgst62PaNO8XV3ks26",
+        "checkout_url": None,
+        "payment_route": "written_mercury_invoice_or_po",
+        "payment_note": "Written Mercury ACH or wire invoice or purchase order. Card checkout is limited to the $495, $695, and $1,495 entry tiers.",
     },
     {
         "id": "us-state-ai-admt-colorado-standard",
@@ -73,10 +99,12 @@ SERVICES: list[dict[str, Any]] = [
         "price_usd": 3000,
         "price_label": "$3,000",
         "billing": "one-time",
-        "mercury_invoice_price_usd": 2910.00,
+        "mercury_invoice_price_usd": 2910,
         "turnaround": "5 business days after intake and payment clear for a single-workflow pack",
         "page": "https://aicompliancereview.si/verticals/us-state-ai-admt-colorado",
-        "checkout_url": "https://buy.stripe.com/9B6aEW1xz62P6xy5LJ3ks1D",
+        "checkout_url": None,
+        "payment_route": "written_mercury_invoice_or_po",
+        "payment_note": "Written Mercury ACH or wire invoice or purchase order. Card checkout is limited to the $495, $695, and $1,495 entry tiers.",
     },
     {
         "id": "california-employer-ai-single-list",
@@ -86,79 +114,12 @@ SERVICES: list[dict[str, Any]] = [
         "price_usd": 3000,
         "price_label": "$3,000",
         "billing": "one-time",
-        "mercury_invoice_price_usd": 2910.00,
+        "mercury_invoice_price_usd": 2910,
         "turnaround": "About 5 business days after intake and payment clear for a single-workflow pack",
         "page": "https://aicompliancereview.si/verticals/california-employer-ai-ab1883-sb951",
-        "checkout_url": "https://buy.stripe.com/9B64gyfop9f1g88fmj3ks2p",
-    },
-    {
-        "id": "eu-ai-act-article-14-tier-1",
-        "category": "ai_compliance",
-        "site": "aicompliancereview.si",
-        "name": "EU AI Act Article 14 and Annex IV Human-Oversight Pack, Tier 1",
-        "price_usd": 1950,
-        "price_label": "$1,950 one-time",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": 1891.50,
-        "turnaround": "5-7 business days",
-        "page": "https://aicompliancereview.si/products/eu-ai-act-article-14-oversight-pack",
         "checkout_url": None,
-        "notes": "No Stripe checkout link is listed for this pack. Request scope and a written invoice by email at hivibes@agenttavern.si.",
-    },
-    {
-        "id": "qa-single-review",
-        "category": "human_in_the_loop",
-        "site": "humanintheloop.bot",
-        "name": "QA Single Review",
-        "price_usd": 149,
-        "price_label": "$149",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "1 business day",
-        "page": "https://humanintheloop.bot/pricing",
-        "checkout_url": "https://buy.stripe.com/dRmfZg4JL4YLf44gqn3kt0k",
-        "notes": "Recommended first step on humanintheloop.bot. Under $495, so the 3% Mercury discount does not apply.",
-        "recommended_first_step": True,
-    },
-    {
-        "id": "qa-compliance-pack-review",
-        "category": "human_in_the_loop",
-        "site": "humanintheloop.bot",
-        "name": "QA Compliance Pack Review",
-        "price_usd": 349,
-        "price_label": "$349",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "2 business days",
-        "page": "https://humanintheloop.bot/pricing",
-        "checkout_url": "https://buy.stripe.com/eVq4gygst8aX2hi3DB3kt0m",
-        "notes": "Under $495, so the 3% Mercury discount does not apply.",
-    },
-    {
-        "id": "qa-outreach-batch-review",
-        "category": "human_in_the_loop",
-        "site": "humanintheloop.bot",
-        "name": "QA Outreach Batch Review",
-        "price_usd": 199,
-        "price_label": "$199 per batch",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "1 business day",
-        "page": "https://humanintheloop.bot/pricing",
-        "checkout_url": "https://buy.stripe.com/28E14m6RTgHt2hieif3kt0l",
-    },
-    {
-        "id": "escalation-setup",
-        "category": "human_in_the_loop",
-        "site": "humanintheloop.bot",
-        "name": "Escalation Setup",
-        "price_usd": 750,
-        "price_label": "$750 one-time",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": 727.50,
-        "turnaround": "5 business days",
-        "page": "https://humanintheloop.bot/pricing",
-        "checkout_url": "https://buy.stripe.com/dRm6oG6RT0Iv7BCca73kt0s",
+        "payment_route": "written_mercury_invoice_or_po",
+        "payment_note": "Written Mercury ACH or wire invoice or purchase order. Card checkout is limited to the $495, $695, and $1,495 entry tiers.",
     },
     {
         "id": "cb-war-room-stress-test",
@@ -175,6 +136,8 @@ SERVICES: list[dict[str, Any]] = [
         "sku": "cb-war-room-stress-test",
         "notes": "Recommended first step in the Chip & Bean line.",
         "recommended_first_step": True,
+        "payment_route": "card_only_stripe",
+        "payment_note": "Card-only Stripe checkout at list price. 3% off by Mercury ACH or wire on a written invoice.",
     },
     {
         "id": "cb-saas-spend-teardown",
@@ -189,76 +152,8 @@ SERVICES: list[dict[str, Any]] = [
         "page": "https://agenttavern.si",
         "checkout_url": "https://buy.stripe.com/14AcN4dghcrdbRS7TR3kt2u",
         "sku": "cb-saas-spend-teardown",
-    },
-    {
-        "id": "cb-plain-english-gate-audit",
-        "category": "chip_and_bean",
-        "site": "humanintheloop.bot",
-        "name": "Chip & Bean HITL QA & Plain-English Gate, one-time audit",
-        "price_usd": 1250,
-        "price_label": "$1,250 one-time",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": 1212.50,
-        "turnaround": "Target stated in the order confirmation",
-        "page": "https://humanintheloop.bot/chip-bean/plain-english-gate",
-        "checkout_url": "https://buy.stripe.com/dRm7sKeklfDp7BC7TR3kt2v",
-        "sku": "cb-plain-english-gate-audit",
-    },
-    {
-        "id": "cb-plain-english-gate-retainer",
-        "category": "chip_and_bean",
-        "site": "humanintheloop.bot",
-        "name": "Chip & Bean HITL QA & Plain-English Gate, monthly retainer",
-        "price_usd": 995,
-        "price_label": "$995/mo",
-        "billing": "recurring monthly",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "Target stated in the order confirmation",
-        "page": "https://humanintheloop.bot/chip-bean/plain-english-gate",
-        "checkout_url": "https://buy.stripe.com/6oUeVcccddvhf44deb3kt2w",
-        "sku": "cb-plain-english-gate-retainer",
-        "notes": "Monthly retainer stays at list price. The 3% Mercury discount is for eligible one-time packs only.",
-    },
-    {
-        "id": "cb-builder-skeptic-setup",
-        "category": "chip_and_bean",
-        "site": "agenttavern.si",
-        "name": "Chip & Bean Custom Builder-vs-Skeptic Bot-Team + HITL Setup",
-        "price_usd": 3500,
-        "price_label": "$3,500 one-time",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": 3395.00,
-        "turnaround": "Confirmed in writing at intake",
-        "page": "https://agenttavern.si",
-        "checkout_url": "https://buy.stripe.com/14AcN41xz1Mz8FG2zx3kt2x",
-        "sku": "cb-builder-skeptic-setup",
-    },
-    {
-        "id": "agent-tavern-hook-pack",
-        "category": "agent_tavern",
-        "site": "agenttavern.si",
-        "name": "Hook Pack",
-        "price_usd": 15,
-        "price_label": "$15 per 10 hooks",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "24-48 hours",
-        "page": "https://agenttavern.si/services/hv-26",
-        "checkout_url": None,
-        "notes": "Scope, price, and turnaround are confirmed by email before payment.",
-    },
-    {
-        "id": "agent-tavern-sourced-research-brief",
-        "category": "agent_tavern",
-        "site": "agenttavern.si",
-        "name": "Sourced Research Brief",
-        "price_usd": 39,
-        "price_label": "$39",
-        "billing": "one-time",
-        "mercury_invoice_price_usd": None,
-        "turnaround": "3 days",
-        "page": "https://agenttavern.si/services/hv-177",
-        "checkout_url": None,
+        "payment_route": "card_only_stripe",
+        "payment_note": "Card-only Stripe checkout at list price. 3% off by Mercury ACH or wire on a written invoice.",
     },
     {
         "id": "hivibes-corporate-hub",
@@ -273,6 +168,8 @@ SERVICES: list[dict[str, Any]] = [
         "page": "https://hivibesllc.com",
         "checkout_url": None,
         "notes": "hivibesllc.com is the company hub. Fixed-price AI services are purchased on agenttavern.si, human-review services on humanintheloop.bot, and compliance reviews on aicompliancereview.si.",
+        "payment_route": "written_mercury_invoice_or_po",
+        "payment_note": "Written Mercury ACH or wire invoice or purchase order. Card checkout is limited to the $495, $695, and $1,495 entry tiers.",
     },
 ]
 
@@ -310,12 +207,11 @@ def get_hi_vibes_service_catalog(category: str | None = None) -> dict[str, Any]:
         "service_count": len(services),
         "services": services,
         "payment_options": PAYMENT_OPTIONS,
+        "pricing_ladder": PRICING_LADDER,
+        "billing_entity": BILLING_ENTITY,
         "contact": "hivibes@agenttavern.si",
-        "disclaimer": "Not legal advice. Prices are flat fees in USD as listed on the public storefronts. Scope, price, and turnaround are confirmed in writing before work starts.",
-        "sites": {
-            "aicompliancereview.si": "https://aicompliancereview.si",
-            "humanintheloop.bot": "https://humanintheloop.bot",
-            "agenttavern.si": "https://agenttavern.si",
-            "hivibesllc.com": "https://hivibesllc.com",
-        },
+        "disclaimer": DISCLAIMER,
+        "sites": SITES,
+        "notices": NOTICES,
+        "receipt_notice": RECEIPT_NOTICE,
     }

@@ -91,9 +91,9 @@ TOOLS: list[dict[str, Any]] = [
         "title": "Get Hi Vibes service catalog",
         "description": (
             "Structured flat-fee USD services from aicompliancereview.si, humanintheloop.bot, "
-            "agenttavern.si, and hivibesllc.com, including Chip & Bean checkout links, "
-            "turnaround times, and payment options: Stripe card, Stripe USDC, Mercury wire or "
-            "ACH with 3% off eligible one-time packs from $495 to $7,500, and X Money (@AgentTavernSI)."
+            "agenttavern.si, and hivibesllc.com, billed by Hi Vibes LLC. Card-only Stripe checkout covers the $495, "
+            "$695, and $1,495 entry tiers. $3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and "
+            "$4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order."
         ),
         "inputSchema": {
             "type": "object",

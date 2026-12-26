@@ -4,7 +4,7 @@
 
 ## Connect
 
-Recommended: hosted remote server over Streamable HTTP (MCP 2025-06-18, v0.2.0). No install and no API keys.
+Recommended: hosted remote server over Streamable HTTP (MCP 2025-06-18, v0.3.0). No install and no API keys.
 
     https://mcp.hivibesllc.com/mcp
 
@@ -33,10 +33,10 @@ MCP client config (local stdio from GitHub):
 ## Flat USD pricing (selected first steps)
 
 - $695 AI Compliance Gap Diagnostic ($674.15 by Mercury ACH or wire on a written invoice). 100% credited toward a full compliance pack bought within 30 days.
-- Other flat-fee services, including $495, $2,000, and $3,000 packs and monthly retainers, are listed with their prices in the catalog returned by get_hi_vibes_service_catalog.
-- Mercury ACH or wire on a written invoice: 3% off eligible one-time packs from $495 to $7,500. The discount does not apply to monthly retainers or to items under $495.
-- Card-only checkout through Stripe, at list price, where a card checkout is offered.
-- Monthly retainers, and deals above $7,500, are paid by Mercury ACH or wire on a written invoice and statement of work.
+- Other flat-fee services on the locked ladder are listed in the catalog returned by get_hi_vibes_service_catalog.
+- Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.
+- $3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order.
+- 3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.
 - Contracting entity and payee: Hi Vibes LLC. Scope, price, and turnaround are confirmed in writing before work starts.
 
 ## Scope and disclaimers

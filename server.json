@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.hivibesllc/hi-vibes-compliance-mcp",
   "title": "Hi Vibes Compliance MCP",
-  "description": "Read-only AI-hiring scope checks, U.S. citation format checks, and the Hi Vibes LLC catalog.",
-  "version": "0.2.0",
+  "description": "Read-only AI-hiring scope, citation format, pack matching, and receipt checks from Hi Vibes LLC.",
+  "version": "0.3.0",
   "websiteUrl": "https://aicompliancereview.si",
   "remotes": [
     {

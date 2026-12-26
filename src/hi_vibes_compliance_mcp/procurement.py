@@ -23,14 +23,17 @@ def get_buyer_procurement_packet() -> dict[str, Any]:
             "ai_compliance_review": "https://aicompliancereview.si",
         },
         "payment_rails": {
-            "stripe_card": "Card through Stripe, at list price.",
-            "stripe_usdc": "USDC through Stripe, at list price.",
-            "mercury_wire_ach": (
-                "Mercury ACH or wire on a written invoice. Eligible one-time packs from $495 to $7,500 receive 3% off. "
-                "Deals above $7,500 are paid by Mercury ACH or wire on a written invoice and statement of work."
-            ),
-            "x_money": "X Money (@AgentTavernSI), at list price, on request.",
+            "stripe_card": "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.",
+            "mercury_wire_ach": "$3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order. 3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.",
             "currency": "USD",
+        },
+        "pricing_ladder": {
+            "currency": "USD",
+            "card_checkout_entry_tiers_usd": [495, 695, 1495],
+            "card_checkout": "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.",
+            "written_invoice_only": "$3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order.",
+            "mercury_discount": "3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.",
+            "billing_entity": "Hi Vibes LLC",
         },
         "invoice_and_refund_policy": {
             "written_invoice": "A written invoice or purchase order is available on request by email.",
@@ -44,6 +47,7 @@ def get_buyer_procurement_packet() -> dict[str, Any]:
             "name": "AI Compliance Gap Diagnostic",
             "price_usd": 695,
             "checkout_url": "https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I",
+            "payment_route": "card_only_stripe",
             "page": "https://aicompliancereview.si/diagnostic/ai-compliance-gap",
         },
         "procurement_page": "https://aicompliancereview.si/procurement",
@@ -52,4 +56,15 @@ def get_buyer_procurement_packet() -> dict[str, Any]:
             "Not legal advice. Hi Vibes LLC provides documentation, human review, and operational pre-checks. "
             "It is not a law firm, not a CPA firm, and does not file papers with a regulator."
         ),
+        "notices": {
+            "receipt": "SHA-256 hash-chained tamper-evident receipt — not a SEC Rule 17a-4 compliant recordkeeping archive",
+            "disclaimer": "Not legal advice",
+            "billing_entity": {
+                "legal_name": "Hi Vibes LLC",
+                "california_llc_number": "202460414262",
+                "public_business_address": "1999 Harrison St, Suite 1800, PMB 9007, Oakland, CA 94612",
+                "email": "hivibes@agenttavern.si",
+            },
+        },
+        "receipt_notice": "SHA-256 hash-chained tamper-evident receipt — not a SEC Rule 17a-4 compliant recordkeeping archive",
     }

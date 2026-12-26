@@ -22,10 +22,8 @@ DIAGNOSTIC = "https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I"
 CHIP_BEAN_LINKS = {
     "https://buy.stripe.com/dRm00ifopcrd9JKeif3kt2t",
     "https://buy.stripe.com/14AcN4dghcrdbRS7TR3kt2u",
-    "https://buy.stripe.com/dRm7sKeklfDp7BC7TR3kt2v",
-    "https://buy.stripe.com/6oUeVcccddvhf44deb3kt2w",
-    "https://buy.stripe.com/14AcN41xz1Mz8FG2zx3kt2x",
 }
+OFF_LADDER = ("$149", "$199", "$349", "$750", "$995", "$1,250", "$2,000", "$3,500", "$15", "$39", "USDC", "X Money", "Cash App")
 
 
 def test_nyc_screening_in_scope():
@@ -157,19 +155,24 @@ def test_catalog_includes_chip_bean_links_and_payment_options():
     assert CHIP_BEAN_LINKS <= links
     assert DIAGNOSTIC in links
     blob = json.dumps(result)
-    assert "X Money (@AgentTavernSI)" in blob
-    assert "3% off" in blob
+    assert "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers." in blob
+    assert "3% Mercury ACH or wire discount" in blob
+    assert "$1,950, $2,950, and $4,500 per month" in blob
+    for term in OFF_LADDER:
+        assert term not in blob
     assert "cash" not in blob.lower()
     sites = {item["site"] for item in result["services"]}
-    assert {"aicompliancereview.si", "humanintheloop.bot", "agenttavern.si", "hivibesllc.com"} <= sites
+    assert {"aicompliancereview.si", "agenttavern.si", "hivibesllc.com"} <= sites
+    assert set(result["sites"]) == {"aicompliancereview.si", "humanintheloop.bot", "agenttavern.si", "hivibesllc.com"}
+    assert result["service_count"] == 7
 
 
 def test_catalog_category_filter():
     result = get_hi_vibes_service_catalog("chip_and_bean")
-    assert result["service_count"] == 5
+    assert result["service_count"] == 2
     assert all(item["category"] == "chip_and_bean" for item in result["services"])
     prices = sorted(item["price_usd"] for item in result["services"])
-    assert prices == [495, 695, 995, 1250, 3500]
+    assert prices == [495, 695]
 
 
 def test_catalog_unknown_category():
@@ -186,7 +189,11 @@ def test_procurement_packet():
     blob = json.dumps(packet).lower()
     assert "insurance" not in blob
     assert "cash" not in blob
-    assert "X Money (@AgentTavernSI)" in json.dumps(packet)
+    packet_blob = json.dumps(packet)
+    assert "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers." in packet_blob
+    assert "written Mercury ACH or wire invoice or purchase order" in packet_blob
+    for term in OFF_LADDER:
+        assert term not in packet_blob
 
 
 def test_initialize_and_tools_list():
@@ -294,7 +301,7 @@ def test_stdio_roundtrip():
 def test_server_json_manifest():
     manifest = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert manifest["name"] == "com.hivibesllc/hi-vibes-compliance-mcp"
-    assert manifest["version"] == "0.2.0"
+    assert manifest["version"] == "0.3.0"
     assert "packages" not in manifest
     assert manifest["remotes"][0]["type"] == "streamable-http"
     assert manifest["remotes"][0]["url"] == "https://mcp.hivibesllc.com/mcp"

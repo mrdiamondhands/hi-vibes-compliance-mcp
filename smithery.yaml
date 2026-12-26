@@ -1,6 +1,6 @@
 # Smithery listing metadata.
 # Primary connection is the hosted remote server over Streamable HTTP:
-#   https://mcp.hivibesllc.com/mcp  (MCP 2025-06-18, v0.2.0)
+#   https://mcp.hivibesllc.com/mcp  (MCP 2025-06-18, v0.3.0)
 #   Server info: https://mcp.hivibesllc.com/   Health: https://mcp.hivibesllc.com/health
 # The optional local stdio command below installs from GitHub source.
 # This package is not published on PyPI, so do not use "uvx hi-vibes-compliance-mcp".

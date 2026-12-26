@@ -1,8 +1,79 @@
 # hi-vibes-compliance-mcp
 
+## Connect in 10 seconds
+
+Point your MCP client at the hosted Streamable HTTP endpoint. No install and no API keys.
+
+- Hosted endpoint (server v0.3.0): `https://mcp.hivibesllc.com/mcp`
+- Official MCP Registry: [com.hivibesllc/hi-vibes-compliance-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=com.hivibesllc)
+- OpenAPI: https://mcp.hivibesllc.com/openapi.json
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "url": "https://mcp.hivibesllc.com/mcp"
+    }
+  }
+}
+```
+
+Claude Desktop (`claude_desktop_config.json`), for clients that accept a remote URL:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "url": "https://mcp.hivibesllc.com/mcp"
+    }
+  }
+}
+```
+
+If Claude Desktop only launches local stdio servers, bridge to the same hosted endpoint:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.hivibesllc.com/mcp"]
+    }
+  }
+}
+```
+
+Windsurf (`~/.codeium/windsurf/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "serverUrl": "https://mcp.hivibesllc.com/mcp"
+    }
+  }
+}
+```
+
+Generic Streamable HTTP MCP client:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "type": "streamable-http",
+      "url": "https://mcp.hivibesllc.com/mcp"
+    }
+  }
+}
+```
+
+
 Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server from Hi Vibes LLC.
 
-It gives other AI agents four local tools:
+The hosted v0.3.0 endpoint gives other AI agents eight read-only tools, including pack matching and SHA-256 receipt verification. The optional local stdio source in this repository still exposes four tools:
 
 1. `check_ai_hiring_jurisdiction_scope` — deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment.
 2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts.
@@ -17,7 +88,7 @@ No API keys. No external secrets. The server does not call paid APIs.
 
 The recommended way to use this server is the hosted remote endpoint. No install is required, and no API keys are needed.
 
-- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.2.0): `https://mcp.hivibesllc.com/mcp`
+- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.3.0): `https://mcp.hivibesllc.com/mcp`
 - Server info: https://mcp.hivibesllc.com/
 - Health check: https://mcp.hivibesllc.com/health
 
@@ -52,7 +123,7 @@ For clients that only launch local stdio servers, bridge to the hosted endpoint 
 
 ## Optional: run from source (local stdio)
 
-The source in this repository is the local stdio server (v0.1.0, four tools). The hosted v0.2.0 endpoint is the primary option above.
+The source in this repository is the local stdio server (four tools). The hosted v0.3.0 endpoint is the primary option above.
 
 From GitHub:
 
@@ -105,9 +176,9 @@ Optional argument: `category`. One of `ai_compliance`, `human_in_the_loop`, `chi
 How Hi Vibes LLC gets paid:
 
 - Contracting entity and payee: Hi Vibes LLC (California LLC #202460414262).
-- Card-only checkout through Stripe, at list price, for tiers from $495 to $7,500 where a card checkout is offered.
-- Mercury ACH or wire on a written invoice: 3% off eligible one-time packs from $495 to $7,500. The discount does not apply to monthly retainers or to items under $495.
-- Monthly retainers, and deals above $7,500, are paid by Mercury ACH or wire on a written invoice and statement of work.
+- Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.
+- $3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order.
+- 3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.
 
 ### get_buyer_procurement_packet
 
