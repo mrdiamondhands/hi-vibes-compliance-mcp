@@ -1,0 +1,671 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "hi-vibes-compliance-mcp-0.1.0",
+  "documentNamespace": "https://hivibesllc.com/spdx/hi-vibes-compliance-mcp-0.1.0-e309f381ce8446a380e84dcc01118581",
+  "creationInfo": {
+    "created": "2026-12-26T11:37:18Z",
+    "creators": [
+      "Organization: Hi Vibes LLC",
+      "Tool: hivibes-local-sbom-generator-1.0"
+    ],
+    "comment": "Generated locally from tracked source files (excluding .git/ and __pycache__/). Runtime dependencies only; test-only tools such as pytest are not listed."
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-Main",
+      "name": "hi-vibes-compliance-mcp",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "https://github.com/mrdiamondhands/hi-vibes-compliance-mcp",
+      "filesAnalyzed": true,
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "c0e128369e879f15334fec782f058146f19f468e"
+      },
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2026 Hi Vibes LLC",
+      "supplier": "Organization: Hi Vibes LLC",
+      "primaryPackagePurpose": "APPLICATION"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-courts-db",
+      "name": "courts-db",
+      "versionInfo": "0.10.29",
+      "downloadLocation": "https://pypi.org/project/courts-db/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/courts-db@0.10.29"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-eyecite",
+      "name": "eyecite",
+      "versionInfo": "2.7.8",
+      "downloadLocation": "https://pypi.org/project/eyecite/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/eyecite@2.7.8"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-fast-diff-match-patch",
+      "name": "fast-diff-match-patch",
+      "versionInfo": "2.1.0",
+      "downloadLocation": "https://pypi.org/project/fast-diff-match-patch/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/fast-diff-match-patch@2.1.0"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-lxml",
+      "name": "lxml",
+      "versionInfo": "6.2.1",
+      "downloadLocation": "https://pypi.org/project/lxml/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/lxml@6.2.1"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-pyahocorasick",
+      "name": "pyahocorasick",
+      "versionInfo": "2.3.1",
+      "downloadLocation": "https://pypi.org/project/pyahocorasick/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pyahocorasick@2.3.1"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-regex",
+      "name": "regex",
+      "versionInfo": "2026.12.25",
+      "downloadLocation": "https://pypi.org/project/regex/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 AND CNRI-Python",
+      "licenseDeclared": "Apache-2.0 AND CNRI-Python",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/regex@2026.12.25"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-reporters-db",
+      "name": "reporters-db",
+      "versionInfo": "3.2.70",
+      "downloadLocation": "https://pypi.org/project/reporters-db/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/reporters-db@3.2.70"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-typing-extensions",
+      "name": "typing-extensions",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "https://pypi.org/project/typing-extensions/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "PSF-2.0",
+      "licenseDeclared": "PSF-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/typing-extensions@4.16.0"
+        }
+      ],
+      "comment": "Third-party runtime dependency."
+    }
+  ],
+  "files": [
+    {
+      "SPDXID": "SPDXRef-File-.github-workflows-release.yml",
+      "fileName": "./.github/workflows/release.yml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c10fd617fcaff82b1da2720219c9cfe4e37c8acb"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5b3193778dd4a8282c90166ed3a6d6f6fde64a0036be55fe68cf4ee67e5491a5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-.gitignore",
+      "fileName": "./.gitignore",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7861fc6d020f1bede32c0af3ba466695ea9ea0e8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a72ae49e8033e2cdd1654e20334bf5cfc4c6f410fdfb2de650893a1ca4283ff8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-LICENSE",
+      "fileName": "./LICENSE",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3bf3a15607bf1f20e28f7450b5100ac1a6f401b3"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "74b500f5e71a7b67ebce40e6e2e369fe1f3234241dea9827f2744116e1fb5f76"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-README.md",
+      "fileName": "./README.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6f1a05ea8a92d8b3d82a45c1306e66cf686cf756"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6d7071f5515f015e3293564b97e06de2f79f15e74b966c293cecc3ae6aec930e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-evals-README.md",
+      "fileName": "./evals/README.md",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1395518d0ae0a0a04caaa25fa5c2479a295eb5dc"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0d7751dde6fb81f84e27da7568748410c0af4f08985a18e7051e7c30d85d5f74"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-evals-citation-format-eval.json",
+      "fileName": "./evals/citation_format_eval.json",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6b74d2dca91de0ee2f88e5d029586321f12072af"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8e05d7b1d5abf811f52d5c9fa860f63581bd3560ab4e880fb3e57599461caac7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-evals-hiring-compliance-eval.json",
+      "fileName": "./evals/hiring_compliance_eval.json",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "776596f8b121af367beec712f017dbc9547eb024"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1cfce6c8240474f1e6c19ce62ec5e6ea658e6c456f20ba77eabd9b64ec53d57d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-examples-github-actions-ai-compliance-precheck.yml",
+      "fileName": "./examples/github-actions/ai-compliance-precheck.yml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f8ff4e1a48dda891ed7ff6616ddde856410a7db8"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0c256b76ed42e9c4caffaa7a8ff95aa755168407ec27762227ebfae1903e8254"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-pyproject.toml",
+      "fileName": "./pyproject.toml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "18a082c6d504ce0d04111e47e985dbaeba6e9bab"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd14e1adb249d536fbc0cb7559d4a65595b88aa8a11795f1f01e60ff480d0769"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-server.json",
+      "fileName": "./server.json",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "52676504f9338229f617fd5b9bbeaa8974168b79"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e4bae3b79a42ab8bf855108d9ec347d4cfdea4a15ccec32feb8490df3f86416c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-smithery.yaml",
+      "fileName": "./smithery.yaml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "828b2bb27abda974b06028e7ce030bacd6917453"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "11c6e67b959542227d202f7e258568511782c33078b4f202f8647e071ad6092f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp---init--.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/__init__.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "46374c56f5a8a93098cdc083e1c95e36c05a0da9"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3476244bb959e82667b3592305b2d4916e3fef7a05f2ead5a92d1799fe4f55a2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp---main--.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/__main__.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ba38cf5b1f118ea8cc88d07c844eb29901f15413"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f62b759b2fe633bc41a4387bf504a2ec502f643dd5922dc64053c9203670ff3b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp-catalog.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/catalog.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8ccf1fcee046be49d21512af325061db7a28c380"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c63c73bd6acfc6b7bf2e27d68f9c6828639c7f84f3d318f1a7bba36682d3aa67"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp-citations.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/citations.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b310cbce780b9192b7afd36aded4edf349091bae"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "141b8db666715c281b7dc71a6435481d9efbfd55c1ecadee44837b4dac0380ed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp-jurisdiction.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/jurisdiction.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "65cbb63a729f52b4e6d4c249726379a955a64a01"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c9bf8c4d48ddbb25102611bcb811e8e87d8c02c766cb7d46a89e27ad221638c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp-procurement.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/procurement.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "45eb6c977d17e11733a41a3e12d6284496c414ef"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "33a167155f8f7578add4e955bec5d222441a9537105ea68ced43e26506aa3856"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-src-hi-vibes-compliance-mcp-server.py",
+      "fileName": "./src/hi_vibes_compliance_mcp/server.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d5ca51af22483318a9ca3632c9e0ca11a5849443"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1de8df0ba0d3435ee8679f40dc9807b54f8c7cdc0588831a1f6647c89bd5d323"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-tests-test-evals.py",
+      "fileName": "./tests/test_evals.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "172c74dae26bae5b0265d8363ca0b0dcad474f4c"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7a42c0836247f02cfaedeed04ea71bbf16bc02e5e032007b23db411d75717605"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-tests-test-server.py",
+      "fileName": "./tests/test_server.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dddbd63d8fea55366b3210f63905cb54ef5a5ef1"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e57996ec8fc07abe1ecbfb1678d0007249d3b9cad382f6d15b4a0ae1d0d35354"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-File-uv.lock",
+      "fileName": "./uv.lock",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "da39b4c93b919b729f5b70b611bdd31ad9c2af02"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5367f638428c68d58c27bb0c394a6c16ac84de6e8fdd4579c3ca3c57f86017f1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-Main"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-.github-workflows-release.yml"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-.gitignore"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-LICENSE"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-README.md"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-evals-README.md"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-evals-citation-format-eval.json"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-evals-hiring-compliance-eval.json"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-examples-github-actions-ai-compliance-precheck.yml"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-pyproject.toml"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-server.json"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-smithery.yaml"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp---init--.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp---main--.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp-catalog.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp-citations.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp-jurisdiction.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp-procurement.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-src-hi-vibes-compliance-mcp-server.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-tests-test-evals.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-tests-test-server.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-File-uv.lock"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-eyecite"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-Main",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-reporters-db"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-courts-db"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-fast-diff-match-patch"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-lxml"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-pyahocorasick"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-regex"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-eyecite",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-reporters-db"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-courts-db",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-typing-extensions"
+    }
+  ]
+}
