@@ -1,0 +1,145 @@
+# Drop-in GitHub Action: AI compliance pre-check
+# Copy this file to .github/workflows/ai-compliance-precheck.yml in your repository.
+#
+# Runs the free, read-only Hi Vibes Compliance MCP server from GitHub over stdio
+# and calls two deterministic tools on every pull request:
+#   - check_ai_hiring_jurisdiction_scope
+#   - check_legal_citation_format
+# No API keys. No secrets. The checks run locally on the runner.
+# Not legal advice. Results are planning aids, not a legal opinion.
+#
+# Optional: add .github/ai-compliance-precheck.json to your repository to set
+# your own inputs, for example:
+# {
+#   "hiring": {"states": ["NYC", "IL", "CA"], "uses_ai_screening": true, "uses_video_interview": false, "employee_count": null},
+#   "citations": ["Brown v. Board of Education, 347 U.S. 483 (1954)"],
+#   "fail_on_citation_flags": true
+# }
+# Without that file, the workflow runs the built-in sample inputs below.
+
+name: AI compliance pre-check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run hiring jurisdiction and citation format pre-checks
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/precheck.py" <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+
+          SERVER = [
+              "uvx",
+              "--from",
+              "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git",
+              "hi-vibes-compliance-mcp",
+          ]
+          CONFIG = os.path.join(".github", "ai-compliance-precheck.json")
+          DEFAULT = {
+              "hiring": {
+                  "states": ["NYC", "IL", "CA", "CO", "TX", "EU"],
+                  "uses_ai_screening": True,
+                  "uses_video_interview": True,
+                  "employee_count": None,
+              },
+              "citations": [
+                  "Brown v. Board of Education, 347 U.S. 483 (1954)",
+                  "See 123 F.3d 456 (9th Cir. 1997) and 12 F. Supp. 3d 345 (N.D. Cal. 2014).",
+              ],
+              "fail_on_citation_flags": True,
+          }
+          FLAGGED = {"REPORTER_MISMATCH", "MALFORMED", "SUSPICIOUS"}
+
+          config = dict(DEFAULT)
+          if os.path.isfile(CONFIG):
+              with open(CONFIG, encoding="utf-8") as fh:
+                  config.update(json.load(fh))
+              print(f"Using inputs from {CONFIG}")
+          else:
+              print(f"No {CONFIG} found; using built-in sample inputs")
+
+          requests = [
+              {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+                  "protocolVersion": "2024-11-05", "capabilities": {},
+                  "clientInfo": {"name": "ai-compliance-precheck", "version": "1"}}},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {
+                  "name": "check_ai_hiring_jurisdiction_scope", "arguments": config["hiring"]}},
+          ]
+          citations = list(config.get("citations") or [])
+          for i, text in enumerate(citations):
+              requests.append({"jsonrpc": "2.0", "id": 100 + i, "method": "tools/call", "params": {
+                  "name": "check_legal_citation_format", "arguments": {"text": text}}})
+
+          proc = subprocess.run(
+              SERVER,
+              input="".join(json.dumps(r) + "\n" for r in requests),
+              text=True, capture_output=True, timeout=300,
+          )
+          if proc.returncode != 0:
+              print(proc.stderr)
+              sys.exit(f"MCP server exited with code {proc.returncode}")
+
+          responses = {}
+          for line in proc.stdout.splitlines():
+              if line.strip():
+                  msg = json.loads(line)
+                  responses[msg.get("id")] = msg
+
+          failures = []
+
+          def payload(req_id):
+              msg = responses.get(req_id)
+              if msg is None or "error" in msg:
+                  failures.append(f"request {req_id} failed: {msg}")
+                  return None
+              result = msg["result"]
+              if result.get("isError"):
+                  failures.append(f"request {req_id} returned a tool error: {result}")
+                  return None
+              return result.get("structuredContent") or json.loads(result["content"][0]["text"])
+
+          hiring = payload(2)
+          if hiring is not None:
+              print("Hiring scope inputs:", json.dumps(config["hiring"]))
+              print("Laws in scope:", ", ".join(hiring["in_scope_law_ids"]) or "none")
+              if hiring.get("unrecognized_jurisdictions"):
+                  print("Unrecognized jurisdictions:", ", ".join(hiring["unrecognized_jurisdictions"]))
+              for law in hiring["laws"]:
+                  if law["in_scope"]:
+                      print(f"  - {law['name']}: {law['status']}")
+              print(hiring["disclaimer"])
+
+          for i, text in enumerate(citations):
+              cite = payload(100 + i)
+              if cite is None:
+                  continue
+              statuses = [c["status"] for c in cite["citations"]]
+              print(f"Citation check: {text!r} -> {statuses or ['no citation found']}")
+              bad = sorted(set(statuses) & FLAGGED)
+              if bad and config.get("fail_on_citation_flags", True):
+                  failures.append(f"citation flags {bad} in {text!r}")
+
+          if failures:
+              print("::error::AI compliance pre-check failed")
+              for f in failures:
+                  print("  -", f)
+              sys.exit(1)
+          print("AI compliance pre-check completed. Not legal advice.")
+          PY
+          python3 "$RUNNER_TEMP/precheck.py"

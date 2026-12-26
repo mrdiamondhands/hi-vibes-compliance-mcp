@@ -148,6 +148,27 @@ The [`evals/`](evals/) folder holds two MIT-licensed open eval suites: 30 multi-
 python -m pip install -e ".[dev]" && python -m pytest -q
 ```
 
+## Drop-in GitHub Action (CI Pre-Check)
+
+Copy [`examples/github-actions/ai-compliance-precheck.yml`](examples/github-actions/ai-compliance-precheck.yml) to `.github/workflows/ai-compliance-precheck.yml` in your repository. On every pull request it runs the server from GitHub and calls the hiring jurisdiction and citation format checks. No API keys and no secrets. Optionally add `.github/ai-compliance-precheck.json` to set your own jurisdictions and citations; the job fails if a citation is flagged as a reporter mismatch, malformed, or suspicious.
+
+```yaml
+name: AI compliance pre-check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_legal_citation_format","arguments":{"text":"347 U.S. 483 (1954)"}}}' | uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
+```
+
+Not legal advice.
+
 ## Tests
 
 ```bash
