@@ -1,0 +1,121 @@
+# hi-vibes-compliance-mcp
+
+Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server from Hi Vibes LLC.
+
+It gives other AI agents four local tools:
+
+1. `check_ai_hiring_jurisdiction_scope` — deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment.
+2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns a SHA-256 tamper-evident receipt hash.
+3. `get_hi_vibes_service_catalog` — structured flat-fee USD services from [aicompliancereview.si](https://aicompliancereview.si), [humanintheloop.bot](https://humanintheloop.bot), [agenttavern.si](https://agenttavern.si), and [hivibesllc.com](https://hivibesllc.com).
+4. `get_buyer_procurement_packet` — machine-readable Hi Vibes LLC vendor fact sheet.
+
+Not legal advice. These tools are planning and documentation aids. They are not a legal opinion, a certification, or a substitute for counsel.
+
+No API keys. No external secrets. The server does not call paid APIs.
+
+## Install
+
+```bash
+uvx hi-vibes-compliance-mcp
+```
+
+From GitHub, with no PyPI account needed:
+
+```bash
+uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
+```
+
+From a local checkout:
+
+```bash
+pip install .
+hi-vibes-compliance-mcp
+```
+
+## Client configuration
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "command": "uvx",
+      "args": ["hi-vibes-compliance-mcp"]
+    }
+  }
+}
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "command": "uvx",
+      "args": ["hi-vibes-compliance-mcp"]
+    }
+  }
+}
+```
+
+Grok Bot MCP config:
+
+```json
+{
+  "mcpServers": {
+    "hi-vibes-compliance": {
+      "command": "uvx",
+      "args": ["hi-vibes-compliance-mcp"]
+    }
+  }
+}
+```
+
+## Tools
+
+### check_ai_hiring_jurisdiction_scope
+
+Arguments: `states` (list of strings), `uses_ai_screening` (boolean), `uses_video_interview` (boolean), optional `employee_count` (integer or null).
+
+Returns the laws that appear in scope, concrete obligations, status dates as of December 25, 2026, the disclaimer "Not legal advice", a link to https://aicompliancereview.si, and the $695 Paid Diagnostic at https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I.
+
+Employee count does not by itself decide coverage.
+
+### check_legal_citation_format
+
+Argument: `text`.
+
+By default the result is format-only. It does not say whether a cited case exists. To add a local existence lookup, set `HI_VIBES_COURTLISTENER_INDEX` to a readable SQLite CourtListener snapshot index that has a `citations` table. A miss in that snapshot means "not in this snapshot", not "the case does not exist".
+
+Citation review services: https://humanintheloop.bot
+
+### get_hi_vibes_service_catalog
+
+Optional argument: `category`. One of `ai_compliance`, `human_in_the_loop`, `chip_and_bean`, `agent_tavern`, `corporate`.
+
+Payment options returned with the catalog:
+
+- Card through Stripe, at list price
+- USDC through Stripe, at list price
+- Mercury ACH or wire on a written invoice, 3% off eligible one-time packs from $495 to $7,500
+- X Money (@AgentTavernSI), at list price, on request
+
+Deals above $7,500 are paid by Mercury ACH or wire on a written invoice and statement of work.
+
+### get_buyer_procurement_packet
+
+No arguments. Returns the vendor fact sheet, including California SOS file number 202460414262, NAICS 541512, the Oakland public business address, and hivibes@agenttavern.si.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+eyecite and reporters-db are BSD-2-Clause.

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.hivibesllc/hi-vibes-compliance-mcp",
+  "title": "Hi Vibes Compliance MCP",
+  "description": "Read-only AI-hiring scope checks, U.S. citation format checks, and the Hi Vibes LLC catalog.",
+  "version": "0.1.0",
+  "websiteUrl": "https://aicompliancereview.si",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "hi-vibes-compliance-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/mrdiamondhands/hi-vibes-compliance-mcp",
+    "source": "github"
+  }
+}

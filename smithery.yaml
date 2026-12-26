@@ -1,0 +1,11 @@
+# Smithery listing metadata for a local stdio server.
+# Smithery's hosted proxy is not required. The server runs locally over stdio.
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties: {}
+  commandFunction: |-
+    (config) => ({ command: 'uvx', args: ['hi-vibes-compliance-mcp'] })

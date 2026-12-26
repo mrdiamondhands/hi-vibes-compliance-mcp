@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hi-vibes-compliance-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for AI-hiring scope checks, U.S. citation format checks, and the Hi Vibes LLC service catalog."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Hi Vibes LLC" }]
+keywords = ["mcp", "compliance", "citations", "ai-hiring"]
+dependencies = [
+  "eyecite>=2.6",
+  "reporters-db>=3.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hi-vibes-compliance-mcp = "hi_vibes_compliance_mcp.server:main"
+
+[project.urls]
+Homepage = "https://aicompliancereview.si"
+Documentation = "https://humanintheloop.bot"
+Repository = "https://github.com/mrdiamondhands/hi-vibes-compliance-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
