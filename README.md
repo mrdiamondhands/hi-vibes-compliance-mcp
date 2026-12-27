@@ -4,7 +4,7 @@
 
 Point your MCP client at the hosted Streamable HTTP endpoint. No install and no API keys.
 
-- Hosted endpoint (server v0.4.0): `https://mcp.hivibesllc.com/mcp`
+- Hosted endpoint (server v0.5.0): `https://mcp.hivibesllc.com/mcp`
 - Official MCP Registry: [com.hivibesllc/hi-vibes-compliance-mcp](https://registry.modelcontextprotocol.io/v0/servers?search=com.hivibesllc)
 - OpenAPI: https://mcp.hivibesllc.com/openapi.json
 
@@ -73,7 +73,7 @@ Generic Streamable HTTP MCP client:
 
 Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server from Hi Vibes LLC.
 
-The hosted v0.4.0 endpoint gives other AI agents ten read-only tools, including pack matching, SHA-256 receipt verification, static MCP manifest audit, and ML-DSA-65 manifest signature verification. The optional local stdio source in this repository still exposes four tools:
+The hosted v0.5.0 endpoint gives other AI agents twelve read-only tools, including pack matching, SHA-256 receipt verification, static MCP manifest audit, ML-DSA-65 manifest signature verification, and decision-chain receipt build and verification. The optional local stdio source in this repository still exposes four tools:
 
 1. `check_ai_hiring_jurisdiction_scope` — deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment.
 2. `check_legal_citation_format` — extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts.
@@ -88,7 +88,7 @@ No API keys. No external secrets. The server does not call paid APIs.
 
 The recommended way to use this server is the hosted remote endpoint. No install is required, and no API keys are needed.
 
-- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.4.0): `https://mcp.hivibesllc.com/mcp`
+- Streamable HTTP endpoint (MCP `2025-06-18`, server v0.5.0): `https://mcp.hivibesllc.com/mcp`
 - Server info: https://mcp.hivibesllc.com/
 - Health check: https://mcp.hivibesllc.com/health
 
@@ -123,7 +123,7 @@ For clients that only launch local stdio servers, bridge to the hosted endpoint 
 
 ## Optional: run from source (local stdio)
 
-The source in this repository is the local stdio server (four tools). The hosted v0.4.0 endpoint is the primary option above.
+The source in this repository is the local stdio server (four tools). The hosted v0.5.0 endpoint is the primary option above.
 
 From GitHub:
 
@@ -151,6 +151,21 @@ Local stdio client config (Claude Desktop, Cursor, or Grok Bot):
 }
 ```
 
+
+## Hosted v0.5.0 tools
+
+The hosted endpoint adds two read-only tools:
+
+- build_decision_chain_receipt: builds one six-field decision-chain receipt (prompt digest, tool call, policy evaluation, data touch, human override, and agent identity with its named human owner) and links it to prev_receipt_sha256. It accepts an optional OpenTelemetry span and maps the gen_ai.* and mcp.* attributes into a hashed otel_context block. Raw prompt text, tool parameters, and raw OpenTelemetry tool arguments or results are hashed and discarded. REST: POST https://mcp.hivibesllc.com/v1/build-decision-chain-receipt.
+- verify_decision_chain_receipt: recomputes one decision-chain receipt or an ordered chain, checks schema rules and prev_receipt_sha256 links, and detects a tampered field, a removed receipt, or a reordered chain. It can also check a detached 1.1-sidecar ML-DSA-65 signature or a 1.2-hybrid-sidecar with Ed25519 and NIST FIPS 204 ML-DSA-65, under verification_policy classical_or_pqc, both_required, or pqc_only. REST: POST https://mcp.hivibesllc.com/v1/verify-decision-chain-receipt.
+
+Published files for this release:
+
+- openapi.json: OpenAPI 3.1 document for the hosted HTTP interface, version 0.5.0.
+- tools-manifest.json: the 12-tool MCP tools/list result.
+- tools-manifest.sig.json: detached NIST FIPS 204 ML-DSA-65 sidecar over that manifest. Public key id 1e0d032afe6c3e68d6b40d00be59193f. The secret key is not in this repository.
+
+SHA-256 hash-chained tamper-evident receipts; not a SEC Rule 17a-4 compliant recordkeeping archive. Not legal advice.
 
 ## Hosted v0.4.0 tools
 

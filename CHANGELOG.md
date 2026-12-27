@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.5.0 - 2026-12-26
+
+Hosted server https://mcp.hivibesllc.com/mcp version 0.5.0. Twelve read-only tools.
+
+- Added Tool #11, build_decision_chain_receipt. Builds one six-field decision-chain receipt and links it to prev_receipt_sha256. Optional OpenTelemetry span input maps gen_ai.* and mcp.* attributes into a hashed otel_context block. Raw prompt text, tool parameters, and raw OpenTelemetry tool arguments or results are hashed and discarded.
+- Added Tool #12, verify_decision_chain_receipt. Recomputes one receipt or an ordered chain, checks schema rules and chain links, and detects a tampered field, a removed receipt, or a reordered chain. Optionally verifies a detached 1.1-sidecar ML-DSA-65 signature and a 1.2-hybrid-sidecar with Ed25519 plus NIST FIPS 204 ML-DSA-65.
+- The 10 existing hosted tools are unchanged.
+- Re-signed the 12-tool manifest with the existing ML-DSA-65 key id 1e0d032afe6c3e68d6b40d00be59193f. Only the public key and detached signature are published.
+
+SHA-256 hash-chained tamper-evident receipts; not a SEC Rule 17a-4 compliant recordkeeping archive. Not legal advice.
+
+## 0.4.0
+
+Hosted server added audit_mcp_manifest and verify_manifest_signature.
