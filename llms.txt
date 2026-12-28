@@ -1,6 +1,6 @@
 # hi-vibes-compliance-mcp
 
-> Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). It gives AI agents four local tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, and a buyer procurement packet. No API keys. No external secrets. The server does not call paid APIs.
+> Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). It gives AI agents eight local tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, a buyer procurement packet, compliance exposure estimates, documentation, scope intake, and receipt control mapping. No API keys. No external secrets. The server does not call paid APIs.
 
 ## Connect
 
@@ -27,8 +27,12 @@ MCP client config (local stdio from GitHub):
 
 - check_ai_hiring_jurisdiction_scope: deterministic scope pre-check for AI hiring tools across NYC Local Law 144, the Illinois Artificial Intelligence Video Interview Act and HB 3773, California CCPA/CPPA ADMT rules, Colorado SB 26-189, Texas TRAIGA, and EU AI Act Annex III employment. Arguments: states (list of strings), uses_ai_screening (boolean), uses_video_interview (boolean), optional employee_count (integer or null).
 - check_legal_citation_format: extracts and normalizes U.S. legal citations with eyecite and reporters-db, flags malformed citations and unrecognized reporters, and returns SHA-256 hash-chained tamper-evident receipts. Argument: text. Format-only by default; it does not say whether a cited case exists.
-- get_hi_vibes_service_catalog: structured flat-fee USD services from aicompliancereview.si, humanintheloop.bot, agenttavern.si, and hivibesllc.com. Optional argument: category (ai_compliance, human_in_the_loop, chip_and_bean, agent_tavern, corporate).
+- get_hi_vibes_service_catalog: structured flat-fee USD services from aicompliancereview.si, humanintheloop.bot, agenttavern.si, and hivibesllc.com. Optional argument: category (ai_compliance, human_in_the_loop, dual_perspective_red_team_review, agent_tavern, corporate).
 - get_buyer_procurement_packet: machine-readable Hi Vibes LLC vendor fact sheet, including California SOS file number 202460414262 and NAICS 541512. No arguments.
+- estimate_compliance_exposure: local pre-check of applicable AI laws and a recommended flat-fee pack. Arguments: jurisdictions, ai_use_cases, optional company_size.
+- get_compliance_docs: structured compliance and developer documentation. Optional argument: topic.
+- create_scope_intake: validates a business scope locally and returns an intake receipt and payment next step. Argument: scope.
+- map_receipt_controls: maps receipt evidence to NIST SP 2400-102 and AIUC-1 controls. Argument: receipt.
 
 ## Hosted v0.5.0 additions
 

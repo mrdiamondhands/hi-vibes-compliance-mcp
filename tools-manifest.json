@@ -80,7 +80,7 @@
               "string",
               "null"
             ],
-            "description": "Optional filter: ai_compliance, human_in_the_loop, chip_and_bean, agent_tavern, or corporate."
+            "description": "Optional filter: ai_compliance, human_in_the_loop, dual_perspective_red_team_review, agent_tavern, or corporate."
           }
         },
         "additionalProperties": false

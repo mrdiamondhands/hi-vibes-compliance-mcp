@@ -22,7 +22,7 @@ from .machine_buyer import (
 )
 
 SERVER_NAME = "hi-vibes-compliance-mcp"
-SERVER_VERSION = "0.6.0"
+SERVER_VERSION = "0.6.1"
 SUPPORTED_PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_PROTOCOL = "2025-06-18"
 
@@ -106,7 +106,7 @@ TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "category": {
                     "type": ["string", "null"],
-                    "description": "Optional filter: ai_compliance, human_in_the_loop, chip_and_bean, agent_tavern, or corporate.",
+                    "description": "Optional filter: ai_compliance, human_in_the_loop, dual_perspective_red_team_review, agent_tavern, or corporate.",
                 }
             },
             "additionalProperties": False,
@@ -131,81 +131,196 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
-# v0.6.0 tools. They are dispatched by tools/call. They are kept out of the tools/list
-# response only because the published v0.5.0 stdio contract test pins that list to the
-# original four tools.
-V060_TOOLS: list[dict[str, Any]] = [
-    {
-        "name": "estimate_compliance_exposure",
-        "title": "Estimate compliance exposure",
-        "description": (
-            "Local scope pre-check for machine buyers. Inputs: jurisdictions, AI use cases, and company size. "
-            "Returns applicable laws such as Colorado SB 26-189, California CCPA ADMT rules, California SB 1119, "
-            "and Colorado HB 26-1263, with their dates, plus a recommended flat-fee Hi Vibes LLC pack at $495, $695, "
-            "or $1,495 by card-only Stripe checkout, or a written Mercury invoice tier. Not legal advice."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "jurisdictions": {"type": "array", "items": {"type": "string"}, "description": "States or jurisdictions, such as California or Colorado."},
-                "ai_use_cases": {"type": "array", "items": {"type": "string"}, "description": "AI use cases, such as hiring, lending, chatbot, MCP agents, or PQC."},
-                "company_size": {"type": ["integer", "string", "null"], "description": "Employee count, or small, mid, or large."},
-            },
-            "required": ["jurisdictions", "ai_use_cases"],
-            "additionalProperties": False,
-        },
-        "annotations": READ_ONLY,
-    },
-    {
-        "name": "get_compliance_docs",
-        "title": "Get compliance docs",
-        "description": (
-            "Structured developer and compliance reference for Hi Vibes LLC receipts, the MCP server, 2027 state AI laws, "
-            "auditor control mapping, and active card checkout and written Mercury invoice routing. Optional topic filter."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {"topic": {"type": ["string", "null"], "description": "Optional: receipts, mcp_server, laws, controls, checkout_and_invoice_routing, or sites."}},
-            "additionalProperties": False,
-        },
-        "annotations": READ_ONLY,
-    },
-    {
-        "name": "create_scope_intake",
-        "title": "Create scope intake",
-        "description": (
-            "Validates a buyer scope locally and returns a SHA-256 intake receipt plus the exact card checkout or written "
-            "Mercury invoice next step. Sends nothing and stores nothing. Do not include personal, health, or payment details."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "scope": {
-                    "type": "object",
-                    "description": "company_name and website_or_scope are required. Optional: jurisdictions, ai_use_cases, company_size, requested_tier (195, 495, 695, 1495, mercury_invoice, or recommend).",
-                }
-            },
-            "required": ["scope"],
-            "additionalProperties": False,
-        },
-        "annotations": READ_ONLY,
-    },
-    {
-        "name": "map_receipt_controls",
-        "title": "Map receipt to auditor controls",
-        "description": (
-            "Maps the evidence in a receipt to the 7 agentic AI attack classes in NIST SP 2400-102 (NISTAML.061 to NISTAML.067) "
-            "and the 6 domains and 50 active technical requirements of AIUC-1. Evidence support only; not an audit or certification."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {"receipt": {"type": "object", "description": "A receipt, sealed two-tier chain, sidecar, tool manifest, or override log."}},
-            "required": ["receipt"],
-            "additionalProperties": False,
-        },
-        "annotations": READ_ONLY,
-    }
-]
+# Tools introduced in v0.6.0, listed and callable as of v0.6.1.
+V060_TOOLS: list[dict[str, Any]] = [{'annotations': {'destructiveHint': False,
+                  'idempotentHint': True,
+                  'openWorldHint': False,
+                  'readOnlyHint': True},
+  'description': 'Estimate which listed AI laws may apply to a business and recommend a flat-fee Hi Vibes '
+                 'LLC compliance pack. Checks Colorado SB 26-189, California CCPA ADMT rules, California SB '
+                 '1119, and Colorado HB 26-1263, and returns effective dates and a card-only Stripe checkout '
+                 'or written Mercury invoice next step. Runs locally. Not legal advice.',
+  'inputSchema': {'additionalProperties': False,
+                  'properties': {'ai_use_cases': {'description': 'Non-empty list of AI use cases, such as '
+                                                                 'hiring, lending, automated_decisions, '
+                                                                 'chatbot, companion_chatbot, mcp, or pqc.',
+                                                  'items': {'minLength': 1,
+                                                            'pattern': '\\S',
+                                                            'type': 'string'},
+                                                  'minItems': 1,
+                                                  'type': 'array'},
+                                 'company_size': {'anyOf': [{'minimum': 0, 'type': 'integer'},
+                                                            {'minLength': 1, 'type': 'string'},
+                                                            {'type': 'null'}],
+                                                  'description': 'Optional employee count (0 or more), or a '
+                                                                 'size label: small, mid, medium, large, or '
+                                                                 'enterprise. Fewer than 50 employees is '
+                                                                 'small, 50 to 499 is mid, and 500 or more '
+                                                                 'is large. Omit or use null if unknown.'},
+                                 'jurisdictions': {'description': 'Non-empty list of states or jurisdictions '
+                                                                  'where the AI system is used, such as '
+                                                                  'California (CA), Colorado (CO), or United '
+                                                                  'States (US). Name California or Colorado '
+                                                                  "explicitly to check those states' laws.",
+                                                   'items': {'minLength': 1,
+                                                             'pattern': '\\S',
+                                                             'type': 'string'},
+                                                   'minItems': 1,
+                                                   'type': 'array'}},
+                  'required': ['jurisdictions', 'ai_use_cases'],
+                  'type': 'object'},
+  'name': 'estimate_compliance_exposure',
+  'title': 'Estimate compliance exposure'},
+ {'annotations': {'destructiveHint': False,
+                  'idempotentHint': True,
+                  'openWorldHint': False,
+                  'readOnlyHint': True},
+  'description': 'Return structured Hi Vibes LLC reference documentation about receipts, the MCP server, '
+                 '2027 state AI laws, auditor control mapping, checkout and invoice routing, or company '
+                 'websites. Choose one topic or omit it to get all topics. Runs locally.',
+  'inputSchema': {'additionalProperties': False,
+                  'properties': {'topic': {'description': 'Optional topic: receipts, mcp_server, laws, '
+                                                          'controls, checkout_and_invoice_routing, or sites. '
+                                                          'Case-insensitive; spaces and hyphens are treated '
+                                                          'as underscores. Omit, use null, or pass an empty '
+                                                          'string to return every topic.',
+                                           'type': ['string', 'null']}},
+                  'required': [],
+                  'type': 'object'},
+  'name': 'get_compliance_docs',
+  'title': 'Get compliance docs'},
+ {'annotations': {'destructiveHint': False,
+                  'idempotentHint': True,
+                  'openWorldHint': False,
+                  'readOnlyHint': True},
+  'description': 'Validate a business scope locally and return a SHA-256 intake receipt with the matching '
+                 'card-only Stripe checkout or written Mercury invoice next step. Returns validation errors '
+                 'if the scope is incomplete. Sends nothing and stores nothing. Do not include personal, '
+                 'health, or payment details.',
+  'inputSchema': {'additionalProperties': False,
+                  'properties': {'scope': {'additionalProperties': False,
+                                           'dependentRequired': {'ai_use_cases': ['jurisdictions'],
+                                                                 'jurisdictions': ['ai_use_cases']},
+                                           'description': 'Business scope to review. Provide jurisdictions '
+                                                          'and ai_use_cases together; both are required when '
+                                                          'requested_tier is omitted, null, or recommend.',
+                                           'properties': {'ai_use_cases': {'description': 'Non-empty list of '
+                                                                                          'AI use cases, '
+                                                                                          'such as hiring, '
+                                                                                          'lending, '
+                                                                                          'automated_decisions, '
+                                                                                          'chatbot, '
+                                                                                          'companion_chatbot, '
+                                                                                          'mcp, or pqc.',
+                                                                           'items': {'minLength': 1,
+                                                                                     'pattern': '\\S',
+                                                                                     'type': 'string'},
+                                                                           'minItems': 1,
+                                                                           'type': 'array'},
+                                                          'company_name': {'description': 'Business name, 1 '
+                                                                                          'to 200 '
+                                                                                          'characters. No '
+                                                                                          'personal or '
+                                                                                          'payment details.',
+                                                                           'maxLength': 200,
+                                                                           'minLength': 1,
+                                                                           'pattern': '\\S',
+                                                                           'type': 'string'},
+                                                          'company_size': {'anyOf': [{'minimum': 0,
+                                                                                      'type': 'integer'},
+                                                                                     {'minLength': 1,
+                                                                                      'type': 'string'},
+                                                                                     {'type': 'null'}],
+                                                                           'description': 'Optional employee '
+                                                                                          'count (0 or '
+                                                                                          'more), or a size '
+                                                                                          'label: small, '
+                                                                                          'mid, medium, '
+                                                                                          'large, or '
+                                                                                          'enterprise. Fewer '
+                                                                                          'than 50 employees '
+                                                                                          'is small, 50 to '
+                                                                                          '499 is mid, and '
+                                                                                          '500 or more is '
+                                                                                          'large. Omit or '
+                                                                                          'use null if '
+                                                                                          'unknown.'},
+                                                          'jurisdictions': {'description': 'Non-empty list '
+                                                                                           'of states or '
+                                                                                           'jurisdictions '
+                                                                                           'where the AI '
+                                                                                           'system is used, '
+                                                                                           'such as '
+                                                                                           'California (CA), '
+                                                                                           'Colorado (CO), '
+                                                                                           'or United States '
+                                                                                           '(US). Name '
+                                                                                           'California or '
+                                                                                           'Colorado '
+                                                                                           'explicitly to '
+                                                                                           'check those '
+                                                                                           "states' laws.",
+                                                                            'items': {'minLength': 1,
+                                                                                      'pattern': '\\S',
+                                                                                      'type': 'string'},
+                                                                            'minItems': 1,
+                                                                            'type': 'array'},
+                                                          'requested_tier': {'default': 'recommend',
+                                                                             'description': 'Requested price '
+                                                                                            'tier: 195, 495, '
+                                                                                            '695, or 1495 '
+                                                                                            '(USD, '
+                                                                                            'card-only), '
+                                                                                            'mercury_invoice '
+                                                                                            'for a written '
+                                                                                            'invoice, or '
+                                                                                            'recommend to '
+                                                                                            'get a suggested '
+                                                                                            'pack. Defaults '
+                                                                                            'to recommend.',
+                                                                             'type': ['integer',
+                                                                                      'string',
+                                                                                      'null']},
+                                                          'website_or_scope': {'description': 'Business '
+                                                                                              'website or '
+                                                                                              'description '
+                                                                                              'of the system '
+                                                                                              'or workflow '
+                                                                                              'to review, 1 '
+                                                                                              'to 500 '
+                                                                                              'characters. '
+                                                                                              'No personal '
+                                                                                              'or payment '
+                                                                                              'details.',
+                                                                               'maxLength': 500,
+                                                                               'minLength': 1,
+                                                                               'pattern': '\\S',
+                                                                               'type': 'string'}},
+                                           'required': ['company_name', 'website_or_scope'],
+                                           'type': 'object'}},
+                  'required': ['scope'],
+                  'type': 'object'},
+  'name': 'create_scope_intake',
+  'title': 'Create scope intake'},
+ {'annotations': {'destructiveHint': False,
+                  'idempotentHint': True,
+                  'openWorldHint': False,
+                  'readOnlyHint': True},
+  'description': 'Map the evidence in a receipt to the 7 agentic AI attack classes in NIST SP 2400-102 '
+                 '(NISTAML.061 to NISTAML.067) and the 6 domains and 50 active technical requirements of '
+                 "AIUC-1. Returns the receipt's SHA-256 hash and shows which controls have supporting "
+                 'evidence. Does not verify signatures. Evidence support only; not an audit or '
+                 'certification.',
+  'inputSchema': {'additionalProperties': False,
+                  'properties': {'receipt': {'additionalProperties': True,
+                                             'description': 'Receipt evidence as a JSON object: a receipt, a '
+                                                            'hot-path or sealed two-tier chain, a signature '
+                                                            'sidecar, a tool manifest, or an override log.',
+                                             'type': 'object'}},
+                  'required': ['receipt'],
+                  'type': 'object'},
+  'name': 'map_receipt_controls',
+  'title': 'Map receipt to auditor controls'}]
 
 
 def _call_jurisdiction(args: dict[str, Any]) -> dict[str, Any]:
@@ -313,7 +428,8 @@ def handle_message(message: dict[str, Any]) -> dict[str, Any] | None:
                 "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
                 "instructions": (
                     "Read-only Hi Vibes LLC tools for AI-hiring scope pre-checks, legal citation "
-                    "format checks, the flat-fee service catalog, and the buyer procurement packet. "
+                    "format checks, the flat-fee service catalog, the buyer procurement packet, "
+                    "compliance exposure estimates, documentation, scope intake, and receipt control mapping. "
                     "Not legal advice."
                 ),
             },
@@ -323,7 +439,7 @@ def handle_message(message: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return None if is_notification else _result(id_, {})
     if method == "tools/list":
-        return _result(id_, {"tools": TOOLS})
+        return _result(id_, {"tools": TOOLS + V060_TOOLS})
     if method == "tools/call":
         name = params.get("name")
         args = params.get("arguments") or {}

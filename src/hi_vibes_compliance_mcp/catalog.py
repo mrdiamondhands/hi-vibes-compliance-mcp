@@ -56,7 +56,7 @@ NOTICES = {
 
 RECEIPT_NOTICE = "SHA-256 hash-chained tamper-evident receipt — not a SEC Rule 17a-4 compliant recordkeeping archive"
 
-CATEGORIES = ("ai_compliance", "human_in_the_loop", "chip_and_bean", "agent_tavern", "corporate",)
+CATEGORIES = ("ai_compliance", "human_in_the_loop", "dual_perspective_red_team_review", "agent_tavern", "corporate",)
 
 SERVICES: list[dict[str, Any]] = [
     {
@@ -123,9 +123,9 @@ SERVICES: list[dict[str, Any]] = [
     },
     {
         "id": "cb-war-room-stress-test",
-        "category": "chip_and_bean",
+        "category": "dual_perspective_red_team_review",
         "site": "agenttavern.si",
-        "name": "Chip & Bean War-Room Stress-Test",
+        "name": "Dual-Perspective Red-Team Review: War-Room Stress-Test",
         "price_usd": 495,
         "price_label": "$495 one-time",
         "billing": "one-time",
@@ -134,16 +134,16 @@ SERVICES: list[dict[str, Any]] = [
         "page": "https://agenttavern.si",
         "checkout_url": "https://buy.stripe.com/dRm00ifopcrd9JKeif3kt2t",
         "sku": "cb-war-room-stress-test",
-        "notes": "Recommended first step in the Chip & Bean line.",
+        "notes": "Recommended first step in the Dual-Perspective Red-Team Review line.",
         "recommended_first_step": True,
         "payment_route": "card_only_stripe",
         "payment_note": "Card-only Stripe checkout at list price. 3% off by Mercury ACH or wire on a written invoice.",
     },
     {
         "id": "cb-saas-spend-teardown",
-        "category": "chip_and_bean",
+        "category": "dual_perspective_red_team_review",
         "site": "agenttavern.si",
-        "name": "Chip & Bean No-BS AI & SaaS Spend Tear-Down",
+        "name": "Dual-Perspective Red-Team Review: No-BS AI & SaaS Spend Tear-Down",
         "price_usd": 695,
         "price_label": "$695 one-time",
         "billing": "one-time",
@@ -188,8 +188,7 @@ def get_hi_vibes_service_catalog(category: str | None = None) -> dict[str, Any]:
             "hitl": "human_in_the_loop",
             "humanintheloop": "human_in_the_loop",
             "humanintheloop.bot": "human_in_the_loop",
-            "chip_bean": "chip_and_bean",
-            "chipbean": "chip_and_bean",
+            "dual_perspective": "dual_perspective_red_team_review",
             "agenttavern": "agent_tavern",
             "agenttavern.si": "agent_tavern",
             "hivibesllc": "corporate",

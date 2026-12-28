@@ -144,7 +144,7 @@ For clients that only launch local stdio servers, bridge to the hosted endpoint 
 
 ## Optional: run from source (local stdio)
 
-The source in this repository is the local stdio server (four tools). The hosted v0.5.0 endpoint is the primary option above.
+The source in this repository is the local stdio server (eight tools, v0.6.1). The hosted v0.5.0 endpoint is the primary option above.
 
 From GitHub:
 
@@ -184,7 +184,7 @@ Published files for this release:
 
 - openapi.json: OpenAPI 3.1 document for the hosted HTTP interface, version 0.5.0.
 - tools-manifest.json: the 12-tool MCP tools/list result.
-- tools-manifest.sig.json: detached NIST FIPS 204 ML-DSA-65 sidecar over that manifest. Public key id 1e0d032afe6c3e68d6b40d00be59193f. The secret key is not in this repository.
+- tools-manifest.json was updated in v0.6.1 to use the public service category name. This repository copy is currently unsigned; the previous detached signature applied only to the earlier manifest.
 
 SHA-256 hash-chained tamper-evident receipts; not a SEC Rule 17a-4 compliant recordkeeping archive. Not legal advice.
 
@@ -195,7 +195,7 @@ The hosted endpoint adds two read-only tools:
 - audit_mcp_manifest: static audit of a caller-supplied MCP tool manifest. It does not fetch or execute the target server. REST: POST https://mcp.hivibesllc.com/v1/audit-mcp-manifest.
 - verify_manifest_signature: NIST FIPS 204 ML-DSA-65 verification of the detached signature on this server's tool manifest, or of a supplied sidecar and public key. REST: POST https://mcp.hivibesllc.com/v1/verify-manifest-signature.
 
-The published manifest signature status is signed_mldsa65_verified. Only the public key and detached signature are published.
+The repository copy of tools-manifest.json is currently unsigned_pending_signature. The hosted endpoint serves its own manifest.
 
 ## Tools
 
@@ -217,7 +217,7 @@ Citation review services: https://humanintheloop.bot
 
 ### get_hi_vibes_service_catalog
 
-Optional argument: `category`. One of `ai_compliance`, `human_in_the_loop`, `chip_and_bean`, `agent_tavern`, `corporate`.
+Optional argument: `category`. One of `ai_compliance`, `human_in_the_loop`, `dual_perspective_red_team_review`, `agent_tavern`, `corporate`.
 
 How Hi Vibes LLC gets paid:
 
@@ -304,10 +304,14 @@ Not legal advice.
 ## v0.6.0 additions (local stdio server)
 
 - `receipt_verify.py`: hybrid Ed25519 + ML-DSA-65 verifier parity with [pqc-receipt-signer](https://github.com/mrdiamondhands/pqc-receipt-signer) v0.6.0, including two-tier multi-hop 32-byte SHA-256 digest chains and the anti-rubber-stamp human review proof fields `payload_hash`, `reviewer_dwell_ms`, and `override_authority`. Cross-language samples signed by the Node signer are in `examples/two-tier/` (public test keys only).
-- Machine-buyer tools, callable with `tools/call`: `estimate_compliance_exposure`, `get_compliance_docs`, and `create_scope_intake`. They are local and read-only, send nothing, and store nothing. `tools/list` still returns the original four tools.
+- Machine-buyer tools, listed by `tools/list` and callable with `tools/call`: `estimate_compliance_exposure`, `get_compliance_docs`, and `create_scope_intake`. They are local and read-only, send nothing, and store nothing.
 - `map_receipt_controls`: maps receipt evidence to NIST SP 2400-102 (7 agentic AI attack classes) and AIUC-1 (6 domains, 50 active technical requirements). Evidence support only; not an audit or certification.
 
 SHA-256 hash-chained tamper-evident receipts (not a SEC Rule 17a-4 compliant recordkeeping archive).
+
+## v0.6.1 (local stdio server)
+
+`tools/list` returns all eight local tools: the original four plus `estimate_compliance_exposure`, `get_compliance_docs`, `create_scope_intake`, and `map_receipt_controls`.
 
 ## Tests
 

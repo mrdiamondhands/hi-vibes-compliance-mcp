@@ -19,7 +19,7 @@ from hi_vibes_compliance_mcp.server import handle_message
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGNOSTIC = "https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I"
-CHIP_BEAN_LINKS = {
+DUAL_PERSPECTIVE_LINKS = {
     "https://buy.stripe.com/dRm00ifopcrd9JKeif3kt2t",
     "https://buy.stripe.com/14AcN4dghcrdbRS7TR3kt2u",
 }
@@ -149,10 +149,10 @@ def test_optional_snapshot_lookup(tmp_path, monkeypatch):
     assert result["snapshot"]["snapshot_date"] == "2026-09-30"
 
 
-def test_catalog_includes_chip_bean_links_and_payment_options():
+def test_catalog_includes_dual_perspective_links_and_payment_options():
     result = get_hi_vibes_service_catalog(None)
     links = {item.get("checkout_url") for item in result["services"]}
-    assert CHIP_BEAN_LINKS <= links
+    assert DUAL_PERSPECTIVE_LINKS <= links
     assert DIAGNOSTIC in links
     blob = json.dumps(result)
     assert "Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers." in blob
@@ -168,9 +168,9 @@ def test_catalog_includes_chip_bean_links_and_payment_options():
 
 
 def test_catalog_category_filter():
-    result = get_hi_vibes_service_catalog("chip_and_bean")
+    result = get_hi_vibes_service_catalog("dual_perspective_red_team_review")
     assert result["service_count"] == 2
-    assert all(item["category"] == "chip_and_bean" for item in result["services"])
+    assert all(item["category"] == "dual_perspective_red_team_review" for item in result["services"])
     prices = sorted(item["price_usd"] for item in result["services"])
     assert prices == [495, 695]
 
@@ -214,6 +214,10 @@ def test_initialize_and_tools_list():
         "check_legal_citation_format",
         "get_hi_vibes_service_catalog",
         "get_buyer_procurement_packet",
+        "estimate_compliance_exposure",
+        "get_compliance_docs",
+        "create_scope_intake",
+        "map_receipt_controls",
     ]
     assert all(tool["annotations"]["readOnlyHint"] is True for tool in listed["result"]["tools"])
 
@@ -292,7 +296,16 @@ def test_stdio_roundtrip():
     lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
     assert len(lines) == 3
     assert lines[0]["result"]["protocolVersion"] == "2024-11-05"
-    assert len(lines[1]["result"]["tools"]) == 4
+    assert [tool["name"] for tool in lines[1]["result"]["tools"]] == [
+        "check_ai_hiring_jurisdiction_scope",
+        "check_legal_citation_format",
+        "get_hi_vibes_service_catalog",
+        "get_buyer_procurement_packet",
+        "estimate_compliance_exposure",
+        "get_compliance_docs",
+        "create_scope_intake",
+        "map_receipt_controls",
+    ]
     payload = lines[2]["result"]["structuredContent"]
     assert payload["citations"][0]["status"] == "FORM_VALID"
     assert payload["snapshot_connected"] is False

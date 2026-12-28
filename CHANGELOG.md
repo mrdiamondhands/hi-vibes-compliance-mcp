@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 - 2026-12-28
+
+Local stdio server and package version 0.6.1. The hosted endpoint version in server.json is unchanged.
+
+- `tools/list` now returns all eight local tools, including `estimate_compliance_exposure`, `get_compliance_docs`, `create_scope_intake`, and `map_receipt_controls`, with detailed input schemas and descriptions.
+- Renamed the service category to `dual_perspective_red_team_review` and updated its product names to use "Dual-Perspective Red-Team Review". Prices and checkout links are unchanged.
+- Updated the repository copy of `tools-manifest.json` to the public category name and removed its previous detached signature, which no longer matches. The updated manifest is unsigned until a new signature is published.
+
 ## 0.6.0 - 2026-12-28
 
 Local stdio server and package version 0.6.0. The hosted endpoint version in server.json is unchanged.
