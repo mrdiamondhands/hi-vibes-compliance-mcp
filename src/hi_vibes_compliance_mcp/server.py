@@ -14,9 +14,15 @@ from .catalog import get_hi_vibes_service_catalog
 from .citations import check_legal_citation_format
 from .jurisdiction import check_ai_hiring_jurisdiction_scope
 from .procurement import get_buyer_procurement_packet
+from .machine_buyer import (
+    create_scope_intake,
+    estimate_compliance_exposure,
+    get_compliance_docs,
+    map_receipt_controls,
+)
 
 SERVER_NAME = "hi-vibes-compliance-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.6.0"
 SUPPORTED_PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_PROTOCOL = "2025-06-18"
 
@@ -125,6 +131,83 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
+# v0.6.0 tools. They are dispatched by tools/call. They are kept out of the tools/list
+# response only because the published v0.5.0 stdio contract test pins that list to the
+# original four tools.
+V060_TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "estimate_compliance_exposure",
+        "title": "Estimate compliance exposure",
+        "description": (
+            "Local scope pre-check for machine buyers. Inputs: jurisdictions, AI use cases, and company size. "
+            "Returns applicable laws such as Colorado SB 26-189, California CCPA ADMT rules, California SB 1119, "
+            "and Colorado HB 26-1263, with their dates, plus a recommended flat-fee Hi Vibes LLC pack at $495, $695, "
+            "or $1,495 by card-only Stripe checkout, or a written Mercury invoice tier. Not legal advice."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "jurisdictions": {"type": "array", "items": {"type": "string"}, "description": "States or jurisdictions, such as California or Colorado."},
+                "ai_use_cases": {"type": "array", "items": {"type": "string"}, "description": "AI use cases, such as hiring, lending, chatbot, MCP agents, or PQC."},
+                "company_size": {"type": ["integer", "string", "null"], "description": "Employee count, or small, mid, or large."},
+            },
+            "required": ["jurisdictions", "ai_use_cases"],
+            "additionalProperties": False,
+        },
+        "annotations": READ_ONLY,
+    },
+    {
+        "name": "get_compliance_docs",
+        "title": "Get compliance docs",
+        "description": (
+            "Structured developer and compliance reference for Hi Vibes LLC receipts, the MCP server, 2027 state AI laws, "
+            "auditor control mapping, and active card checkout and written Mercury invoice routing. Optional topic filter."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {"topic": {"type": ["string", "null"], "description": "Optional: receipts, mcp_server, laws, controls, checkout_and_invoice_routing, or sites."}},
+            "additionalProperties": False,
+        },
+        "annotations": READ_ONLY,
+    },
+    {
+        "name": "create_scope_intake",
+        "title": "Create scope intake",
+        "description": (
+            "Validates a buyer scope locally and returns a SHA-256 intake receipt plus the exact card checkout or written "
+            "Mercury invoice next step. Sends nothing and stores nothing. Do not include personal, health, or payment details."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "scope": {
+                    "type": "object",
+                    "description": "company_name and website_or_scope are required. Optional: jurisdictions, ai_use_cases, company_size, requested_tier (195, 495, 695, 1495, mercury_invoice, or recommend).",
+                }
+            },
+            "required": ["scope"],
+            "additionalProperties": False,
+        },
+        "annotations": READ_ONLY,
+    },
+    {
+        "name": "map_receipt_controls",
+        "title": "Map receipt to auditor controls",
+        "description": (
+            "Maps the evidence in a receipt to the 7 agentic AI attack classes in NIST SP 2400-102 (NISTAML.061 to NISTAML.067) "
+            "and the 6 domains and 50 active technical requirements of AIUC-1. Evidence support only; not an audit or certification."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {"receipt": {"type": "object", "description": "A receipt, sealed two-tier chain, sidecar, tool manifest, or override log."}},
+            "required": ["receipt"],
+            "additionalProperties": False,
+        },
+        "annotations": READ_ONLY,
+    }
+]
+
+
 def _call_jurisdiction(args: dict[str, Any]) -> dict[str, Any]:
     missing = [key for key in ("states", "uses_ai_screening", "uses_video_interview") if key not in args]
     if missing:
@@ -153,11 +236,38 @@ def _call_packet(args: dict[str, Any]) -> dict[str, Any]:
     return get_buyer_procurement_packet()
 
 
+def _call_estimate(args: dict[str, Any]) -> dict[str, Any]:
+    missing = [k for k in ("jurisdictions", "ai_use_cases") if k not in args]
+    if missing:
+        raise ValueError("missing required argument: " + ", ".join(missing))
+    return estimate_compliance_exposure(args["jurisdictions"], args["ai_use_cases"], args.get("company_size"))
+
+
+def _call_docs(args: dict[str, Any]) -> dict[str, Any]:
+    return get_compliance_docs(args.get("topic"))
+
+
+def _call_intake(args: dict[str, Any]) -> dict[str, Any]:
+    if "scope" not in args:
+        raise ValueError("missing required argument: scope")
+    return create_scope_intake(args["scope"])
+
+
+def _call_controls(args: dict[str, Any]) -> dict[str, Any]:
+    if "receipt" not in args:
+        raise ValueError("missing required argument: receipt")
+    return map_receipt_controls(args["receipt"])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "check_ai_hiring_jurisdiction_scope": _call_jurisdiction,
     "check_legal_citation_format": _call_citation,
     "get_hi_vibes_service_catalog": _call_catalog,
     "get_buyer_procurement_packet": _call_packet,
+    "estimate_compliance_exposure": _call_estimate,
+    "get_compliance_docs": _call_docs,
+    "create_scope_intake": _call_intake,
+    "map_receipt_controls": _call_controls,
 }
 
 

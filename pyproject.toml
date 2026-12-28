@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hi-vibes-compliance-mcp"
-version = "0.1.0"
+version = "0.6.0"
 description = "Read-only MCP server for AI-hiring scope checks, U.S. citation format checks, and the Hi Vibes LLC service catalog."
 readme = "README.md"
 license = "MIT"

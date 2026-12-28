@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 - 2026-12-28
+
+Local stdio server and package version 0.6.0. The hosted endpoint version in server.json is unchanged.
+
+- Hybrid Ed25519 + ML-DSA-65 verifier parity with pqc-receipt-signer v0.6.0 (`receipt_verify.py`): v1.1 ML-DSA-65 sidecars, 1.2 hybrid sidecars, two-tier hot-path 32-byte SHA-256 digest chains, sealed two-tier chains, and the anti-rubber-stamp human review proof (`payload_hash`, `reviewer_dwell_ms`, `override_authority`). SCITT export checks and cold-path SLH-DSA archive envelope structure and binding checks are included; the SLH-DSA signature itself is verified by pqc-receipt-signer or verifier.html.
+- Machine-buyer tools: `estimate_compliance_exposure`, `get_compliance_docs`, and `create_scope_intake`. They run locally, send nothing, and store nothing.
+- `map_receipt_controls`: maps receipt evidence to the 7 agentic AI attack classes in NIST SP 2400-102 and the 6 domains and 50 active technical requirements of AIUC-1.
+- The four v0.6.0 tools are dispatched by `tools/call`. The `tools/list` response still lists the original four tools, matching the published stdio contract.
+- dilithium-py (MIT) is vendored under `src/hi_vibes_compliance_mcp/_vendor/` for ML-DSA-65 verification.
+
 ## 0.5.0 - 2026-12-26
 
 Hosted server https://mcp.hivibesllc.com/mcp version 0.5.0. Twelve read-only tools.

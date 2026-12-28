@@ -1,0 +1,22 @@
+{
+  "schema_version": "scitt-agentic-commerce-receipt-1",
+  "profile": "draft-romo-scitt-agentic-commerce-receipts-01",
+  "statement_format": "deterministic-json",
+  "cose_mapping": {
+    "payload": "UTF-8 canonical JSON (sorted keys, no whitespace) of this statement without payload_sha256",
+    "envelope": "COSE_Sign1 Signed Statement (RFC 9052 / RFC 9943 SCITT); registration with a Transparency Service is optional",
+    "content_type": "application/agentic-commerce-receipt+json"
+  },
+  "issuer": "Hi Vibes LLC",
+  "subject": "agentic-commerce-receipt:df17be0e1e62cb904ec935d083dde08ac48dbc30a0b50b4ee291f1b82bb0df51",
+  "sealed_receipt_sha256": "8ebc188dc37efa1b6c5130087e46adafc609bc67cb25487802fedaa26df16c59",
+  "hot_path_head_digest": "df17be0e1e62cb904ec935d083dde08ac48dbc30a0b50b4ee291f1b82bb0df51",
+  "hop_count": 3,
+  "hitl_proof_sha256": "d483c836307f841703d4947bd7fef366558505cfa3fe7d9b2dfa0f9f1648fef0",
+  "mandate_ref": "mandate:ap2:123",
+  "x402_payment_ref": "x402:pay:abc",
+  "ledger": "none",
+  "proprietary_blockchain": false,
+  "scope_notice": "SHA-256 hash-chained tamper-evident receipts (not a SEC Rule 17a-4 compliant recordkeeping archive)",
+  "payload_sha256": "681a34978ebc152bf762378aa5822a3339e87a3db9e1210458b77cf65ee7ef53"
+}

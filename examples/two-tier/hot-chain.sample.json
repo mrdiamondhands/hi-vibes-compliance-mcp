@@ -1,0 +1,35 @@
+{
+  "schema_version": "two-tier-hot-chain-1",
+  "profile": "draft-durga-pquip-pqc-agentic-delegation-01",
+  "alignment_note": "Aligned to the two-tier design of draft-durga-pquip-pqc-agentic-delegation-01: 32-byte SHA-256 digest chaining on the hot path. The draft chains SHAKE256 digests, so this is an alignment, not byte-level conformance.",
+  "digest_algorithm": "SHA-256",
+  "digest_bytes": 32,
+  "hop_count": 3,
+  "hops": [
+    {
+      "hop_index": 0,
+      "agent_id": "planner",
+      "parent_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload_sha256": "d0970388d426528acca6b417cd9b06f5ab3d744e1c68e06c7f9cca73b5782e9c",
+      "hop_digest": "62f0752552bbae81135832e0c39d6331978bc6551e0d0f64272effc5c8c042f8"
+    },
+    {
+      "hop_index": 1,
+      "agent_id": "researcher",
+      "parent_digest": "62f0752552bbae81135832e0c39d6331978bc6551e0d0f64272effc5c8c042f8",
+      "payload_sha256": "b3e52266b5ed3ed21a2cc2ae5883f1280250b326d5207c23c971fedb0714b08e",
+      "parent_agent_id": "planner",
+      "hop_digest": "c9e9b5ddf2a1d486de62164e1c3b9cb307e8ec9d2753f7bf14580a8e56d6eccd"
+    },
+    {
+      "hop_index": 2,
+      "agent_id": "checker",
+      "parent_digest": "c9e9b5ddf2a1d486de62164e1c3b9cb307e8ec9d2753f7bf14580a8e56d6eccd",
+      "payload_sha256": "2ddd116c830744f5435c7391895c584921c7e83c19313ba43a30582a5e94e4ea",
+      "parent_agent_id": "researcher",
+      "hop_digest": "df17be0e1e62cb904ec935d083dde08ac48dbc30a0b50b4ee291f1b82bb0df51"
+    }
+  ],
+  "head_digest": "df17be0e1e62cb904ec935d083dde08ac48dbc30a0b50b4ee291f1b82bb0df51",
+  "scope_notice": "SHA-256 hash-chained tamper-evident receipts (not a SEC Rule 17a-4 compliant recordkeeping archive)"
+}

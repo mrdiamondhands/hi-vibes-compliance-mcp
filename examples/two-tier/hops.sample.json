@@ -1,0 +1,5 @@
+[
+  {"agent_id": "planner", "payload": {"task": "review vendor", "note": "café 😀"}},
+  {"agent_id": "researcher", "payload": {"found": 3}},
+  {"agent_id": "checker", "payload": {"decision": "approve"}}
+]

@@ -301,6 +301,14 @@ jobs:
 
 Not legal advice.
 
+## v0.6.0 additions (local stdio server)
+
+- `receipt_verify.py`: hybrid Ed25519 + ML-DSA-65 verifier parity with [pqc-receipt-signer](https://github.com/mrdiamondhands/pqc-receipt-signer) v0.6.0, including two-tier multi-hop 32-byte SHA-256 digest chains and the anti-rubber-stamp human review proof fields `payload_hash`, `reviewer_dwell_ms`, and `override_authority`. Cross-language samples signed by the Node signer are in `examples/two-tier/` (public test keys only).
+- Machine-buyer tools, callable with `tools/call`: `estimate_compliance_exposure`, `get_compliance_docs`, and `create_scope_intake`. They are local and read-only, send nothing, and store nothing. `tools/list` still returns the original four tools.
+- `map_receipt_controls`: maps receipt evidence to NIST SP 2400-102 (7 agentic AI attack classes) and AIUC-1 (6 domains, 50 active technical requirements). Evidence support only; not an audit or certification.
+
+SHA-256 hash-chained tamper-evident receipts (not a SEC Rule 17a-4 compliant recordkeeping archive).
+
 ## Tests
 
 ```bash
