@@ -1,0 +1,156 @@
+{
+  "receipts": [
+    {
+      "schema_version": "decision-chain-receipt-0.5.0",
+      "receipt_id": "dcr-synthetic-000001",
+      "chain_id": "chain-synthetic-agent-a",
+      "sequence": 1,
+      "recorded_at_utc": "2026-12-26T22:00:01Z",
+      "step_type": "prompt",
+      "prompt_digest": {
+        "digest_sha256": "3831dbac1028e9cfff86a230eac24eb84a7f7380b25a6d5b7dd1c4aa43cf48a6",
+        "digest_of": "prompt_text",
+        "redacted_summary": "Synthetic example: user asks the agent to summarize an internal ticket.",
+        "contains_raw_prompt": false
+      },
+      "tool_call": {
+        "occurred": false
+      },
+      "policy_evaluation": {
+        "occurred": false
+      },
+      "data_touch": {
+        "occurred": false
+      },
+      "human_override": {
+        "override": false
+      },
+      "agent_identity": {
+        "agent_id": "agent-synthetic-a",
+        "agent_version": "1.4.2",
+        "runtime": "synthetic-runtime"
+      },
+      "named_owner": {
+        "owner_name": "Synthetic Owner",
+        "owner_role": "AI platform lead",
+        "organization": "Example Organization"
+      },
+      "prev_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash_algorithm": "sha256",
+      "canonicalization": "sha256-compliance-receipts v1 canonical JSON (sorted keys by Unicode code point, no extra whitespace, integers only)",
+      "receipt_notice": "SHA-256 hash-chained tamper-evident receipt; not a SEC Rule 17a-4 compliant recordkeeping archive",
+      "receipt_sha256": "6fec4c778bb97edb9403a42b8c6a7252479d33f991d32309364a4a615be29ac3"
+    },
+    {
+      "schema_version": "decision-chain-receipt-0.5.0",
+      "receipt_id": "dcr-synthetic-000002",
+      "chain_id": "chain-synthetic-agent-a",
+      "sequence": 2,
+      "recorded_at_utc": "2026-12-26T22:00:03Z",
+      "step_type": "tool_call",
+      "prompt_digest": {
+        "digest_sha256": "3831dbac1028e9cfff86a230eac24eb84a7f7380b25a6d5b7dd1c4aa43cf48a6",
+        "digest_of": "prompt_text",
+        "contains_raw_prompt": false
+      },
+      "tool_call": {
+        "occurred": true,
+        "tool_name": "ticket_lookup",
+        "target": "ticketing-system/tickets",
+        "parameters_digest_sha256": "c7b26dea925204490f6feb2dfb22e44973b0e9ff2387b5e46b2ce28a81999a58",
+        "timestamp_utc": "2026-12-26T22:00:02Z",
+        "outcome": "completed"
+      },
+      "policy_evaluation": {
+        "occurred": true,
+        "rule_set_id": "agent-policy-synthetic-v3",
+        "rule_id": "read-tickets-allowed",
+        "decision": "pass",
+        "reason": "Read access to the ticket scope is allowed for this agent.",
+        "timestamp_utc": "2026-12-26T22:00:02Z"
+      },
+      "data_touch": {
+        "occurred": true,
+        "resource": "ticketing-system/tickets/SYN-1042",
+        "resource_type": "table_row",
+        "scope_classification": "internal",
+        "access": "read",
+        "timestamp_utc": "2026-12-26T22:00:03Z"
+      },
+      "human_override": {
+        "override": false
+      },
+      "agent_identity": {
+        "agent_id": "agent-synthetic-a",
+        "agent_version": "1.4.2",
+        "runtime": "synthetic-runtime"
+      },
+      "named_owner": {
+        "owner_name": "Synthetic Owner",
+        "owner_role": "AI platform lead",
+        "organization": "Example Organization"
+      },
+      "prev_receipt_sha256": "6fec4c778bb97edb9403a42b8c6a7252479d33f991d32309364a4a615be29ac3",
+      "hash_algorithm": "sha256",
+      "canonicalization": "sha256-compliance-receipts v1 canonical JSON (sorted keys by Unicode code point, no extra whitespace, integers only)",
+      "receipt_notice": "SHA-256 hash-chained tamper-evident receipt; not a SEC Rule 17a-4 compliant recordkeeping archive",
+      "receipt_sha256": "b0f9ec1608c59748bde5ab585d6c1cdf7043cd65f927b7767bb538c90d5cbfe7"
+    },
+    {
+      "schema_version": "decision-chain-receipt-0.5.0",
+      "receipt_id": "dcr-synthetic-000003",
+      "chain_id": "chain-synthetic-agent-a",
+      "sequence": 3,
+      "recorded_at_utc": "2026-12-26T22:00:09Z",
+      "step_type": "human_override",
+      "prompt_digest": {
+        "digest_sha256": "3831dbac1028e9cfff86a230eac24eb84a7f7380b25a6d5b7dd1c4aa43cf48a6",
+        "digest_of": "prompt_text",
+        "contains_raw_prompt": false
+      },
+      "tool_call": {
+        "occurred": true,
+        "tool_name": "ticket_update",
+        "target": "ticketing-system/tickets",
+        "parameters_digest_sha256": "b19dc39e941967abc01424887ed7200a8a8968dbc325d3a886d6c770f8303f35",
+        "timestamp_utc": "2026-12-26T22:00:09Z",
+        "outcome": "not_executed"
+      },
+      "policy_evaluation": {
+        "occurred": true,
+        "rule_set_id": "agent-policy-synthetic-v3",
+        "rule_id": "write-needs-human-approval",
+        "decision": "escalate",
+        "reason": "Closing a ticket is a write action that needs a named human approval.",
+        "timestamp_utc": "2026-12-26T22:00:05Z"
+      },
+      "data_touch": {
+        "occurred": false
+      },
+      "human_override": {
+        "override": true,
+        "override_action": "rejected",
+        "approver_role": "support operations supervisor",
+        "approver_id": "reviewer-synthetic-07",
+        "rationale": "Ticket still has an open customer question.",
+        "timestamp_utc": "2026-12-26T22:00:08Z"
+      },
+      "agent_identity": {
+        "agent_id": "agent-synthetic-a",
+        "agent_version": "1.4.2",
+        "runtime": "synthetic-runtime"
+      },
+      "named_owner": {
+        "owner_name": "Synthetic Owner",
+        "owner_role": "AI platform lead",
+        "organization": "Example Organization"
+      },
+      "prev_receipt_sha256": "b0f9ec1608c59748bde5ab585d6c1cdf7043cd65f927b7767bb538c90d5cbfe7",
+      "hash_algorithm": "sha256",
+      "canonicalization": "sha256-compliance-receipts v1 canonical JSON (sorted keys by Unicode code point, no extra whitespace, integers only)",
+      "receipt_notice": "SHA-256 hash-chained tamper-evident receipt; not a SEC Rule 17a-4 compliant recordkeeping archive",
+      "receipt_sha256": "2509253f6e042e6620d30c0292caa2f863c28af4c82dfe018118e3ee2dd8e930"
+    }
+  ],
+  "head_hash": "2509253f6e042e6620d30c0292caa2f863c28af4c82dfe018118e3ee2dd8e930"
+}

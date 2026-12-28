@@ -307,6 +307,43 @@ Not legal advice.
 python -m pytest -q
 ```
 
+## Why Independent 4-Year SHA-256 Receipts Beat 30-Day Gateway Logs & Unlogged GRC MCPs
+
+`src/hi_vibes_compliance_mcp/evidence_exporter.py` turns a verified receipt chain into evidence files a buyer or auditor can keep:
+
+- `vanta-drata-evidence-bundle.json`: JSON evidence for manual upload as custom evidence in GRC tools such as Vanta or Drata, with a 90-day operational window and human-review counts (SOC 2 / AI-CAIQ).
+- `owasp-agentic-evidence.json`: records aligned to the OWASP Agentic-Evidence model (agent identity, tool calls, policy decisions, human oversight, data touch), each with its receipt hash and previous hash.
+- `retention-archive-manifest.json`: a customer-held archive manifest with a 4-year retain-until date (California ADMT 4 years, Colorado 3 years) and the SHA-256 of every archived file.
+- With `--sarif`, one runtime receipt appended to the chain that records the SHA-256 of a pre-deploy SARIF scan, plus `predeploy-runtime-link.json`.
+
+```bash
+PYTHONPATH=src python3 -m hi_vibes_compliance_mcp.evidence_exporter export \
+  --chain examples/evidence/decision-chain.sample.json \
+  --sarif examples/evidence/predeploy-scan.sample.sarif.json \
+  --out-dir evidence-out
+```
+
+The exporter accepts v1 receipt chains and hosted v0.5.0 decision-chain receipts. It refuses a chain whose hashes or links do not verify, and it never modifies the input file.
+
+| Gap | What buyers run into | What the receipt export gives them |
+|---|---|---|
+| 30-day vs. 4-year audit-log cliff | MCP gateway logs are kept for a short window: Cloudflare 24 hours to 30 days, TrueFoundry 7 to 30 days, Obot 30 to 90 days, Composio/Scalekit up to 1 year. California ADMT asks for 4 years and Colorado for 3 years. | SHA-256 hash-chained tamper-evident receipts in a customer-held archive, with a manifest that sets a 4-year retain-until date. |
+| Unlogged GRC MCP servers | In a review of 20 major compliance platforms with MCP servers, 12 did not state that assistant actions are logged for auditors, and 8 let assistants delete records. | `hi-vibes-compliance-mcp` acts as an independent receipt witness outside the GRC vendor, exported as a Vanta/Drata-ready JSON bundle. |
+| "Contact sales" price wall | Credo AI, Holistic AI, OneTrust, Keyfactor, SandboxAQ, and PQShield quote enterprise pricing through sales. | Flat $495 / $695 / $1,495 packs with instant card checkout (see Paid Services above). |
+| Prose-only questionnaire answers | Flat-fee AI-CAIQ fill-out services deliver written answers, while enterprise buyers ask for about 90 days of operational evidence. | The $695 AI Compliance Gap Diagnostic and Questionnaire Rescue paired with receipts that show human review over the 90-day window. |
+| Static scans with no runtime trail | Pre-deploy SARIF scanners (Agent Audit Kit, Cisco MCP Scanner, NVIDIA SkillSpector) report findings before an agent runs and keep no record of what happened at runtime. | The SARIF file digest is linked into the runtime receipt chain, so the pre-deploy scan and the runtime trail are checked together. |
+
+Retention windows and vendor behavior are as published or observed in December 2026 and can change. SHA-256 hash-chained tamper-evident receipts; not a SEC Rule 17a-4 compliant recordkeeping archive. Not legal advice.
+
+## Ecosystem Integrations
+
+- **OpenTelemetry MCP instrumentation** (`opentelemetry-instrumentation-mcp`, `mcp-observability`): MCP spans from these wrappers can feed the hosted v0.5.0 decision-chain builder, which maps `gen_ai.*` and `mcp.*` attributes into a hashed `otel_context` block.
+- **CISO Assistant and OSCAL Compass**: open-source GRC and NIST OSCAL tooling. The receipt export works beside them as an independent external receipt witness, without replacing them.
+- **a2a-audit**: Agent2Agent (`agent-card.json`) security audits mapped to OWASP agentic risks. Audit findings can be kept with the same receipt chain as runtime decisions.
+- **Pre-deploy SARIF scanners** (Agent Audit Kit, Cisco MCP Scanner, NVIDIA SkillSpector): link the scan digest into the runtime chain with `--sarif`.
+
+No affiliation with or endorsement by these projects is claimed.
+
 ## Receipts
 
 Receipts produced by this server are SHA-256 hash-chained tamper-evident receipts. They are not a SEC Rule 17a-4 compliant recordkeeping archive.
