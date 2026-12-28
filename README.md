@@ -71,6 +71,27 @@ Generic Streamable HTTP MCP client:
 ```
 
 
+## Paid Services & Enterprise Support
+
+The server is free and MIT-licensed. If you want a person to review your setup and prepare documentation, Hi Vibes LLC offers flat-fee paid services. Sold and billed by Hi Vibes LLC. Card checkout is card-only.
+
+| Service | Price | Checkout |
+|---|---|---|
+| MCP & Agentic AI Compliance Pack — Entry Screening | $495 one time (or $480.15 by Mercury ACH/wire on a written invoice) | [Pay by card · $495](https://buy.stripe.com/3cI9ASgst2QD3lm8XV3kt3m) |
+| AI Compliance Gap Diagnostic | $695 one time (or $674.15 by Mercury ACH/wire). 100% credited within 30 days toward a later one-time pack. | [Pay by card · $695](https://buy.stripe.com/aFabJ00tv9f1cVW1vt3ks1I) |
+| MCP & Agentic AI Compliance Pack — Team Starter | $1,495 one time (or $1,450.15 by Mercury ACH/wire) | [Pay by card · $1,495](https://buy.stripe.com/8x2aEWgst1Mz5tu8XV3kt3n) |
+
+Related service pages:
+
+- [AI Supply-Chain, MCP & Plugin Evidence Pack](https://aicompliancereview.si/products/ai-supply-chain-mcp-plugin-evidence-pack)
+- [Agentic Decision-Chain Audit](https://aicompliancereview.si/verticals/agentic-decision-chain-audit)
+- [Enterprise AI Questionnaire Rescue](https://aicompliancereview.si/services/enterprise-ai-questionnaire-rescue)
+- [Hosted Compliance MCP for Teams](https://hivibesllc.com/mcp-enterprise)
+
+Custom builds of $3,000 or more, and hosted or enterprise MCP retainers from $1,950 to $4,500 per month, are billed by written Mercury ACH/wire invoice or purchase order. Email [hivibes@agenttavern.si](mailto:hivibes@agenttavern.si).
+
+Not legal advice. These services are planning and documentation aids, not a certification.
+
 Free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server from Hi Vibes LLC.
 
 The hosted v0.5.0 endpoint gives other AI agents twelve read-only tools, including pack matching, SHA-256 receipt verification, static MCP manifest audit, ML-DSA-65 manifest signature verification, and decision-chain receipt build and verification. The optional local stdio source in this repository still exposes four tools:
