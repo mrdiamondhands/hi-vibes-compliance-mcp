@@ -45,10 +45,11 @@ def call(name, args):
 # ---------------------------------------------------------------- version
 
 def test_version_is_061():
-    import tomllib
+    import re
     assert __version__ == "0.6.1"
     assert SERVER_VERSION == "0.6.1"
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "0.6.1"
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M)
+    assert m and m.group(1) == "0.6.1"
 
 
 # ---------------------------------------------------------------- verifier parity
