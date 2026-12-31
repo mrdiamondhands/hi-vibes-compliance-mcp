@@ -1,0 +1,9 @@
+# Keep pinned GitHub Actions SHAs current. Dependabot opens PRs when a
+# referenced action has a newer release; review and merge those PRs to
+# update the commit SHA and the trailing version comment.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
