@@ -157,7 +157,7 @@ def test_estimate_matches_2027_laws_and_recommends_invoice_for_broad_scope():
     r = estimate_compliance_exposure(["California", "CO"], ["hiring", "chatbot"], 20)
     ids = {law["id"] for law in r["applicable_laws"]}
     assert ids == {"co_sb_26_189", "ca_ccpa_admt", "ca_sb_1119", "co_hb_26_1263"}
-    sb1119 = next(l for l in r["applicable_laws"] if l["id"] == "ca_sb_1119")
+    sb1119 = next(law for law in r["applicable_laws"] if law["id"] == "ca_sb_1119")
     assert sb1119["applies_from"] == "2027-07-01"
     assert r["recommended_pack"]["tier"] == "mercury_invoice"
     assert r["recommended_pack"]["checkout_url"] is None
@@ -165,7 +165,7 @@ def test_estimate_matches_2027_laws_and_recommends_invoice_for_broad_scope():
 
 def test_estimate_recommends_entry_tiers():
     one = estimate_compliance_exposure(["Colorado"], ["hiring"], 10)
-    assert [l["id"] for l in one["applicable_laws"]] == ["co_sb_26_189"]
+    assert [law["id"] for law in one["applicable_laws"]] == ["co_sb_26_189"]
     assert one["recommended_pack"]["price_usd"] == 695
     none = estimate_compliance_exposure(["Texas"], ["mcp agents"], 10)
     assert none["applicable_law_count"] == 0
