@@ -1,6 +1,9 @@
 # Official CodeQL advanced setup. Read-only against the repository:
-# it checks out code, analyzes it, and uploads findings to GitHub code scanning.
-# It does not commit, push, or open pull requests.
+# it checks out code and analyzes it. It does not commit, push, or open pull requests.
+# GitHub rejects advanced-setup SARIF while CodeQL default setup is enabled, so
+# this workflow analyzes without uploading. Default setup remains the scanner
+# that writes code-scanning alerts until a person switches the repository to
+# advanced setup.
 name: CodeQL
 
 on:
@@ -40,3 +43,4 @@ jobs:
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:${{ matrix.language }}"
+          upload: never
