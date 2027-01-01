@@ -51,7 +51,9 @@ PyPI package hi-vibes-compliance-mcp 0.6.1 currently also lists pre_action_check
 - Repository: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
 - README: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/blob/main/README.md
 - Trust Center: https://hivibesllc.com/trust
-- $495 AI agent audit: https://hivibesllc.com/ad-agent-guard
+- $1,500 Agent Spending Controls Audit (credited in full toward any monthly plan started within 30 days): https://buy.stripe.com/9B64gyccdcrd4pqdeb3ku0a
+- Audit details: https://hivibesllc.com/ad-agent-guard
+- Stop tests stay $295
 - Company hub: https://hivibesllc.com
 - X: https://x.com/HiVibesLLC
 

@@ -82,8 +82,16 @@ def check_readme(text: str, require_hosted_table: bool, label: str = "README.md"
     audit = section_after(text, r"want a person to review your setup")
     if audit is None:
         errors.append("missing audit block heading")
-    elif "$495" not in audit or "hivibesllc.com" not in audit:
-        errors.append("audit block must mention the $495 review and a hivibesllc.com link")
+    elif (
+        "$1,500" not in audit
+        or "Agent Spending Controls Audit" not in audit
+        or "buy.stripe.com/9B64gyccdcrd4pqdeb3ku0a" not in audit
+    ):
+        errors.append(
+            "audit block must mention the $1,500 Agent Spending Controls Audit and the card-only checkout link"
+        )
+    elif "$495" in audit or "bJeeVcdgh4YLcVW5LJ3kt3s" in audit:
+        errors.append("audit block still mentions the retired $495 audit or its checkout link")
 
     for lineno, line in enumerate(text.splitlines(), start=1):
         match = BANNED.search(line)

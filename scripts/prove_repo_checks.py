@@ -53,6 +53,23 @@ def main() -> int:
         run([PYTHON, "scripts/check_readme_standard.py", "--readme", "README.md"]),
         True,
     )
+    with tempfile.TemporaryDirectory() as tmp:
+        stale = Path(tmp) / "README.md"
+        stale.write_text(
+            (ROOT / "README.md")
+            .read_text(encoding="utf-8")
+            .replace("$1,500 Agent Spending Controls Audit", "$495 Hi Vibes AI agent audit")
+            .replace(
+                "https://buy.stripe.com/9B64gyccdcrd4pqdeb3ku0a",
+                "https://buy.stripe.com/bJeeVcdgh4YLcVW5LJ3kt3s",
+            ),
+            encoding="utf-8",
+        )
+        expect(
+            "README standard on retired $495 audit block",
+            run([PYTHON, "scripts/check_readme_standard.py", "--readme", str(stale)]),
+            False,
+        )
 
     with tempfile.TemporaryDirectory() as tmp:
         drift_root = Path(tmp) / "drift"
