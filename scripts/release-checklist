@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Verify pyproject, CHANGELOG, and README versions match before tagging.
+
+  scripts/release-checklist
+  scripts/release-checklist --tag v0.6.1
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def pyproject_version(root: Path) -> str:
+    text = (root / "pyproject.toml").read_text(encoding="utf-8")
+    in_project = False
+    for line in text.splitlines():
+        if line.strip() == "[project]":
+            in_project = True
+            continue
+        if in_project and line.startswith("["):
+            break
+        if in_project:
+            match = re.match(r'version\s*=\s*"([^"]+)"', line.strip())
+            if match:
+                return match.group(1)
+    raise SystemExit("pyproject.toml is missing [project] version")
+
+
+def changelog_has_version(root: Path, version: str) -> bool:
+    text = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    return re.search(rf"^##\s+\[?v?{re.escape(version)}\]?\b", text, re.MULTILINE) is not None
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default=str(ROOT))
+    parser.add_argument("--tag", help="Optional tag such as v0.6.1")
+    args = parser.parse_args(argv)
+    root = Path(args.root).resolve()
+    version = pyproject_version(root)
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    errors: list[str] = []
+    print(f"pyproject.toml: {version}")
+    if not changelog_has_version(root, version):
+        errors.append(f"CHANGELOG.md has no ## {version} heading")
+    else:
+        print(f"CHANGELOG.md: has ## {version}")
+    if version not in readme:
+        errors.append(f"README.md does not mention package version {version}")
+    else:
+        print(f"README.md: mentions {version}")
+    if args.tag:
+        expected = f"v{version}"
+        print(f"tag: {args.tag}")
+        if args.tag != expected:
+            errors.append(f"tag {args.tag} does not match package version {expected}")
+    if errors:
+        for error in errors:
+            print(f"::error::{error}", file=sys.stderr)
+        return 1
+    print("Release checklist passed. Safe to tag only after a person approves.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

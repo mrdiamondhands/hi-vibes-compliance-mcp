@@ -1,6 +1,6 @@
 # hi-vibes-compliance-mcp
 
-> Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). It gives AI agents eight local tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, a buyer procurement packet, compliance exposure estimates, documentation, scope intake, and receipt control mapping. No API keys. No external secrets. The server does not call paid APIs.
+> Free, read-only Model Context Protocol (MCP) server from Hi Vibes LLC (California LLC #202460414262). The local stdio server in this repository gives AI agents eight tools for AI hiring compliance scope checks, U.S. legal citation format checks, the Hi Vibes LLC flat-fee service catalog, a buyer procurement packet, compliance exposure estimates, documentation, scope intake, and receipt control mapping. No API keys. No external secrets. The local server does not call paid APIs.
 
 ## Connect
 
@@ -15,13 +15,12 @@ MCP client config (remote URL):
 
     {"mcpServers": {"hi-vibes-compliance": {"url": "https://mcp.hivibesllc.com/mcp"}}}
 
-Optional local stdio from source. This package is not on PyPI; install it from GitHub:
+Local stdio from this repository (package 0.6.1, eight tools):
 
-    uvx --from git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git hi-vibes-compliance-mcp
+    python3 -m pip install .
+    hi-vibes-compliance-mcp
 
-MCP client config (local stdio from GitHub):
-
-    {"mcpServers": {"hi-vibes-compliance": {"command": "uvx", "args": ["--from", "git+https://github.com/mrdiamondhands/hi-vibes-compliance-mcp.git", "hi-vibes-compliance-mcp"]}}}
+PyPI package hi-vibes-compliance-mcp 0.6.1 currently also lists pre_action_check and verify_pre_action_receipts, which are not in this GitHub tree.
 
 ## Tools
 
@@ -38,21 +37,13 @@ MCP client config (local stdio from GitHub):
 
 - audit_mcp_manifest: static read-only audit of a caller-supplied MCP tool manifest. Does not fetch or execute the target server.
 - verify_manifest_signature: NIST FIPS 204 ML-DSA-65 verification of the published detached manifest signature.
-
-## Flat USD pricing (selected first steps)
-
-- $695 AI Compliance Gap Diagnostic ($674.15 by Mercury ACH or wire on a written invoice). 100% credited toward a full compliance pack bought within 30 days.
-- Other flat-fee services on the locked ladder are listed in the catalog returned by get_hi_vibes_service_catalog.
-- Card-only Stripe checkout for the $495, $695, and $1,495 entry tiers.
-- $3,000 and $7,500 packs, and monthly retainers of $1,950, $2,950, and $4,500 per month, are paid by written Mercury ACH or wire invoice or purchase order.
-- 3% Mercury ACH or wire discount on one-time packs from $495 to $7,500 only. The discount does not apply to monthly retainers or to amounts under $495.
-- Contracting entity and payee: Hi Vibes LLC. Scope, price, and turnaround are confirmed in writing before work starts.
+- build_decision_chain_receipt and verify_decision_chain_receipt: hosted decision-chain receipt tools.
 
 ## Scope and disclaimers
 
-- Not legal advice. Hi Vibes LLC is not a law firm or an attorney. These tools are planning and documentation aids, not a legal opinion, a certification, or a substitute for counsel.
+- Not legal advice. Hi Vibes LLC is not a law firm or an attorney. These tools are planning and documentation aids, not a legal opinion, a compliance approval, or a substitute for counsel.
 - Receipts produced by this server are SHA-256 hash-chained tamper-evident receipts. They are not a SEC Rule 17a-4 compliant recordkeeping archive.
-- A documented human-review record, not legal advice or a certification.
+- A documented human-review record, not legal advice or a compliance approval.
 
 ## Links
 
@@ -60,10 +51,9 @@ MCP client config (local stdio from GitHub):
 - Repository: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
 - README: https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/blob/main/README.md
 - Trust Center: https://hivibesllc.com/trust
-- AI compliance reviews: https://aicompliancereview.si
-- Human review services: https://humanintheloop.bot
+- $495 AI agent audit: https://hivibesllc.com/ad-agent-guard
 - Company hub: https://hivibesllc.com
-- Sibling repository: https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+- X: https://x.com/HiVibesLLC
 
 ## License
 
