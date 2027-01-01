@@ -11,6 +11,7 @@ Repository page, community files, Ruff lint, and vendored receipt schemas. Packa
 - Prepared GitHub release notes for v0.6.1 in `docs/RELEASE_NOTES_v0.6.1.md`. The GitHub release is still v0.1.0 until a person approves the tag.
 - Added reusable GitHub Actions for the README standard, schema/spec drift, and PR Proof section, plus `scripts/release-checklist`.
 - Added CodeQL, weekly Dependabot for pip and GitHub Actions, gitleaks secret scanning, and OpenSSF Scorecard. These checks read the repository; Dependabot pull requests are the only automated writes.
+- README and llms.txt now point to the $1,500 Agent Spending Controls Audit, credited in full toward any monthly plan started within 30 days. Stop tests stay $295.
 
 ## 0.6.1 - 2026-12-28
 

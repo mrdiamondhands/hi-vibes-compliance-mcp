@@ -218,7 +218,7 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## Want a person to review your setup?
 
-The $495 Hi Vibes AI agent audit checks how your AI agents are set up, what they can do, who approves their actions, and how they are stopped, and gives you a written report. [Open the $495 AI agent audit](https://hivibesllc.com/ad-agent-guard).
+The $1,500 Agent Spending Controls Audit reviews one AI agent setup: who owns each agent, what limits its spending, and how it is stopped. You get a written report. The full audit fee is credited toward any monthly plan started within 30 days. Card-only checkout: [Buy the $1,500 Agent Spending Controls Audit](https://buy.stripe.com/9B64gyccdcrd4pqdeb3ku0a). Details: [hivibesllc.com/ad-agent-guard](https://hivibesllc.com/ad-agent-guard). Stop tests stay $295.
 
 ## Contributing
 
