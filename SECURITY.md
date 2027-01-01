@@ -14,6 +14,15 @@ Receipts are SHA-256 hash-chained tamper-evident receipts, not a SEC Rule 17a-4 
 
 Detached signatures use the v1.1 ML-DSA-65 sidecar from [pqc-receipt-signer](https://github.com/mrdiamondhands/pqc-receipt-signer). The repository copy of `tools-manifest.json` is currently unsigned. The hosted endpoint publishes its own signed manifest.
 
+## Automated checks
+
+These workflows read the repository. They do not commit or merge.
+
+- CodeQL scans Python and GitHub Actions for code issues.
+- gitleaks scans git history for secrets. Pull request comments are turned off.
+- OpenSSF Scorecard scores supply-chain practices.
+- Dependabot opens weekly update pull requests for pip and GitHub Actions. A person reviews those pull requests.
+
 ## Supported versions
 
 Security fixes land on the current package version, 0.6.1, and on `main`.

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/actions/workflows/ci.yml"><img alt="Tests" src="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/security/code-scanning"><img alt="CodeQL" src="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/actions/workflows/github-code-scanning/codeql/badge.svg"></a>
+  <a href="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/actions/workflows/codeql.yml/badge.svg"></a>
   <a href="https://pypi.org/project/hi-vibes-compliance-mcp/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/hi-vibes-compliance-mcp"></a>
   <a href="https://pypi.org/project/hi-vibes-compliance-mcp/"><img alt="Downloads per month" src="https://img.shields.io/pypi/dm/hi-vibes-compliance-mcp"></a>
   <a href="https://github.com/mrdiamondhands/hi-vibes-compliance-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mrdiamondhands/hi-vibes-compliance-mcp"></a>
