@@ -185,6 +185,9 @@ Receipts use the shared Hi Vibes receipt format v1 ([schema](schemas/receipt.sch
 python -m pip install -e ".[dev]"
 python -m ruff check src tests scripts
 python -m pytest -q
+python scripts/check_readme_standard.py
+python scripts/check_schema_drift.py
+python scripts/release-checklist
 ```
 
 ## Limits

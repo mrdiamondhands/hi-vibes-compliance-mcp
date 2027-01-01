@@ -9,6 +9,7 @@ Repository page, community files, Ruff lint, and vendored receipt schemas. Packa
 - CI runs Ruff next to pytest, checks versions, public wording, vendored schema drift, and SHA256SUMS.
 - Vendored receipt v1 schemas from sha256-compliance-receipts and the canonical ML-DSA-65 v1.1 sidecar schema and spec from pqc-receipt-signer.
 - Prepared GitHub release notes for v0.6.1 in `docs/RELEASE_NOTES_v0.6.1.md`. The GitHub release is still v0.1.0 until a person approves the tag.
+- Added reusable GitHub Actions for the README standard, schema/spec drift, and PR Proof section, plus `scripts/release-checklist`.
 
 ## 0.6.1 - 2026-12-28
 

@@ -14,7 +14,10 @@ python -m ruff check src tests scripts
 python -m pytest -q
 python scripts/check_versions.py
 python scripts/check_wording.py
+python scripts/check_readme_standard.py
 python scripts/check_schema_drift.py
+python scripts/release-checklist
+python scripts/prove_repo_checks.py
 sha256sum -c SHA256SUMS.txt
 ```
 
